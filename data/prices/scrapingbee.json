@@ -2,7 +2,7 @@
  "provider": "scrapingbee",
  "name": "ScrapingBee",
  "url": "https://www.scrapingbee.com/pricing/",
- "fetched_at": "2026-11-28T09:18:43+00:00",
+ "fetched_at": "2026-11-29T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "98e531394a6a9c6f2941c9cd9e440c93d1634dd599eb7bd1bb18414c8cda18d0",
@@ -20,17 +20,10 @@
   "$999 /mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-11-27T09:19:53+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-11-28T09:18:43+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -405,0 +406,3 @@",
-   "+Get Google SERPs and AI Overviews as structured JSON",
-   "+\u00b7",
-   "+Try now"
-  ]
+  "text_diff": []
  }
 }
