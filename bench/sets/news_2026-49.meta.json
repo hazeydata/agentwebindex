@@ -1,0 +1,101 @@
+{
+ "caps": {
+  "per_feed": 15
+ },
+ "count": 16,
+ "feed_log": [
+  {
+   "event": "feed_read",
+   "feed": "hn",
+   "items": 30
+  },
+  {
+   "event": "feed_read",
+   "feed": "bbc_world",
+   "items": 24
+  },
+  {
+   "event": "feed_read",
+   "feed": "npr",
+   "items": 10
+  },
+  {
+   "event": "feed_dropped",
+   "feed": "ap_top",
+   "reason": "no official AP RSS URL confirmed (D1: only if AP publishes one); dropped. 2026-10-15: https://apnews.com/index.rss returned 403 HTML and feeds.apnews.com did not resolve; no official AP RSS found, still dropped"
+  },
+  {
+   "event": "feed_read",
+   "feed": "github_changelog",
+   "items": 30
+  },
+  {
+   "event": "feed_read",
+   "feed": "bbc_tech",
+   "items": 21
+  },
+  {
+   "event": "feed_read",
+   "feed": "bbc_business",
+   "items": 49
+  },
+  {
+   "event": "feed_read",
+   "feed": "bbc_science",
+   "items": 42
+  },
+  {
+   "event": "feed_read",
+   "feed": "npr_world",
+   "items": 10
+  },
+  {
+   "event": "feed_read",
+   "feed": "npr_business",
+   "items": 10
+  },
+  {
+   "event": "feed_read",
+   "feed": "npr_tech",
+   "items": 10
+  },
+  {
+   "event": "feed_read",
+   "feed": "github_blog",
+   "items": 10
+  },
+  {
+   "below_min": true,
+   "event": "generated",
+   "min": 25,
+   "pool": 36,
+   "rows": 16,
+   "target": 50
+  }
+ ],
+ "flags": [
+  "short week (n=16)",
+  "below minimum (n=16)"
+ ],
+ "meets_min": false,
+ "min": 25,
+ "per_feed_counts": {
+  "bbc_business": 2,
+  "bbc_science": 1,
+  "bbc_tech": 1,
+  "hn": 8,
+  "npr_business": 1,
+  "npr_tech": 1,
+  "npr_world": 2
+ },
+ "run_at": "2026-11-30T06:00:00-05:00",
+ "seed": "0",
+ "set": "news_2026-49",
+ "sha256": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+ "short_week": true,
+ "target_max": 50,
+ "window_h": [
+  24,
+  72
+ ]
+}

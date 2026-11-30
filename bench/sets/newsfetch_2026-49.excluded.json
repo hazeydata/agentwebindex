@@ -1,0 +1,53 @@
+{
+ "method": "a",
+ "news_file": "news_2026-49.jsonl",
+ "news_sha": "554909e91abd7b16cc8239531ef320c98173173e3ec366d5aa42087a10350552",
+ "rows": [
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
+   "http_status": null,
+   "id": "news-2026-W49-007",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
+   "http_status": null,
+   "id": "news-2026-W49-008",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.youtube.com/watch?v=yBKYtS4cSb4",
+   "http_status": 200,
+   "id": "news-2026-W49-011",
+   "reason": "expected_text_not_on_page",
+   "url": "https://www.youtube.com/watch?v=yBKYtS4cSb4"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/11/28/nx-s1-6053057-e1/why-spains-upcoming-election-matters-to-the-world",
+   "http_status": null,
+   "id": "news-2026-W49-013",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/11/28/nx-s1-6053057-e1/why-spains-upcoming-election-matters-to-the-world"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/11/28/nx-s1-6053019/did-ai-just-solve-a-century-old-math-problem-mathematicians-are-trying-to-find-out",
+   "http_status": null,
+   "id": "news-2026-W49-015",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/11/28/nx-s1-6053019/did-ai-just-solve-a-century-old-math-problem-mathematicians-are-trying-to-find-out"
+  }
+ ],
+ "set": "newsfetch_2026-49"
+}
