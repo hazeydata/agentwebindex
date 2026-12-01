@@ -122,14 +122,6 @@
    "changed": false
   },
   {
-   "provider": "contextdev",
-   "status": "ok",
-   "http": 200,
-   "n_prices": 29,
-   "error": null,
-   "changed": true
-  },
-  {
    "provider": "tinyfish",
    "status": "ok",
    "http": 200,
