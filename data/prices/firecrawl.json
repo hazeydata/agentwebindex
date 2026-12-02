@@ -2,10 +2,10 @@
  "provider": "firecrawl",
  "name": "Firecrawl",
  "url": "https://www.firecrawl.dev/pricing",
- "fetched_at": "2026-12-01T09:27:09+00:00",
+ "fetched_at": "2026-12-02T09:26:45+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "c720594d6bcbc01765522210cc6f555da90d9e051aab547cec730183870abb13",
+ "text_sha256": "1dc05af7ca6605a46acbe3311fafb77300c46ccd27c33756fecf09a138e96b82",
  "text_lines": 751,
  "prices_found": [
   "$ 0 /month",
@@ -30,33 +30,19 @@
   "$99/month billed monthly"
  ],
  "diff": {
-  "previous_fetched_at": "2026-11-30T09:24:54+00:00",
+  "previous_fetched_at": "2026-12-01T09:27:09+00:00",
   "changed": true,
   "prices_added": [],
-  "prices_removed": [
-   "$75"
-  ],
+  "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -2 +1,0 @@",
-   "-Introducing",
-   "@@ -4,2 +3,2 @@",
-   "-and our $75M Series B.",
-   "-Read the announcement \u2192",
-   "+is here. If it's on for your Firecrawl team, you already have it.",
-   "+See what's inside \u2192",
-   "@@ -12 +11 @@",
-   "-213.3K",
-   "+214K",
-   "@@ -677,2 +676,2 @@",
-   "-The easiest way to get",
-   "-data from the web",
-   "+Knowledge infrastructure to",
-   "+make your agents smarter.",
-   "@@ -696 +695 @@",
-   "-Browser Interaction",
-   "+Web Interaction API"
+   "@@ -11 +11 @@",
+   "-214K",
+   "+214.8K",
+   "@@ -711 +711 @@",
+   "-Marketing research",
+   "+Marketing data"
   ]
  }
 }
