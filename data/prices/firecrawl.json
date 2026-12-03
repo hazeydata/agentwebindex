@@ -2,10 +2,10 @@
  "provider": "firecrawl",
  "name": "Firecrawl",
  "url": "https://www.firecrawl.dev/pricing",
- "fetched_at": "2026-12-02T09:26:45+00:00",
+ "fetched_at": "2026-12-03T09:26:36+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "1dc05af7ca6605a46acbe3311fafb77300c46ccd27c33756fecf09a138e96b82",
+ "text_sha256": "269e563a2d86b10a26587380b1c145a000b101e8fe6b376717072b50174a18d8",
  "text_lines": 751,
  "prices_found": [
   "$ 0 /month",
@@ -30,7 +30,7 @@
   "$99/month billed monthly"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-01T09:27:09+00:00",
+  "previous_fetched_at": "2026-12-02T09:26:45+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
@@ -38,11 +38,11 @@
    "--- ",
    "+++ ",
    "@@ -11 +11 @@",
-   "-214K",
-   "+214.8K",
-   "@@ -711 +711 @@",
-   "-Marketing research",
-   "+Marketing data"
+   "-214.8K",
+   "+215.8K",
+   "@@ -487 +487 @@",
+   "-We keep no scraped content after the request, on approved use cases.",
+   "+On approved use cases, we keep no scrapes. Search ZDR: anonymized (Firecrawl-only) or end-to-end (no upstream retention), excluding Alexandria."
   ]
  }
 }

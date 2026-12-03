@@ -2,10 +2,10 @@
  "provider": "browserbase",
  "name": "Browserbase",
  "url": "https://www.browserbase.com/pricing",
- "fetched_at": "2026-12-02T09:26:45+00:00",
+ "fetched_at": "2026-12-03T09:26:36+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "818664184558dd916bab5470278aacc1ca101e49dedda4b7a477a7b13a5f6029",
+ "text_sha256": "e6b6c58a1fdca019cf6d70aa3fb2cb8bfa1d63b2e20d0aed796cdf5e7c2c68c2",
  "text_lines": 469,
  "prices_found": [
   "$0.10/browser hr",
@@ -35,33 +35,16 @@
   "$99/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-01T09:27:09+00:00",
+  "previous_fetched_at": "2026-12-02T09:26:45+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -101 +101 @@",
-   "-then $0.12/browser hr",
-   "+then $0.12/browser hr, billed per ms",
-   "@@ -135 +135 @@",
-   "-then $0.10/browser hr",
-   "+then $0.10/browser hr, billed per ms",
-   "@@ -213 +213 @@",
-   "-then $0.12/browser hr",
-   "+then $0.12/browser hr, billed per ms",
-   "@@ -215 +215 @@",
-   "-then $0.10/browser hr",
-   "+then $0.10/browser hr, billed per ms",
-   "@@ -272,0 +273 @@",
-   "+billed per ms",
-   "@@ -273,0 +275 @@",
-   "+billed per ms",
-   "@@ -278,0 +281 @@",
-   "+billed per ms",
-   "@@ -279,0 +283 @@",
-   "+billed per ms"
+   "@@ -298 +298 @@",
+   "-30 days",
+   "+7 days"
   ]
  }
 }

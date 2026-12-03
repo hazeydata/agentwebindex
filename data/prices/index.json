@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T09:26:45+00:00",
+ "generated_at": "2026-12-03T09:26:36+00:00",
  "providers": [
   {
    "provider": "exa",
@@ -23,7 +23,7 @@
    "http": 200,
    "n_prices": 15,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "linkup",
@@ -95,7 +95,7 @@
    "http": 200,
    "n_prices": 10,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "browserbase",
@@ -111,7 +111,7 @@
    "http": 200,
    "n_prices": 14,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "browserless",
@@ -119,7 +119,7 @@
    "http": 200,
    "n_prices": 22,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "contextdev",
