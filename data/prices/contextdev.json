@@ -2,7 +2,7 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-03T09:26:36+00:00",
+ "fetched_at": "2026-12-04T09:20:58+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "c684bed327c38ea2cd2a054ed08f892fbb2a51ac2148a6f568cf60adfd47575c",
@@ -35,22 +35,10 @@
   "$950/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-02T09:26:45+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-03T09:26:36+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -49 +49 @@",
-   "-Start with 1,000 free credits per month, no credit card required.",
-   "+Start with 1,000 free credits per month, no credit card required. Web search and scrape also work with no API key.",
-   "@@ -358 +358 @@",
-   "-AI agents can register and obtain API credentials programmatically using our agent authentication guide (auth.md). You will still need to sign in or verify your email. Share the link with your agent:",
-   "+Your agent can start before signing up: Web Search and Web Scrape work without an API key, and so do the web-search and web-scrape tools in the hosted MCP server. When it needs a key, it can register and get API credentials with our agent authentication guide (auth.md). You will still need to sign in or verify your email. Share the link with your agent:",
-   "@@ -373,0 +374,2 @@",
-   "+Can I try Context.dev without an API key?",
-   "+Yes. Web Search and Web Scrape work without an API key or an account, so you or your agent can make a first call right away. Keyless requests are rate limited, cover basic options only, and are never billed. For the other APIs, more options, or production use, create a free account and use an API key."
-  ]
+  "text_diff": []
  }
 }

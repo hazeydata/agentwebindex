@@ -2,7 +2,7 @@
  "provider": "brave",
  "name": "Brave Search API",
  "url": "https://brave.com/search/api/",
- "fetched_at": "2026-12-03T09:26:36+00:00",
+ "fetched_at": "2026-12-04T09:20:58+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "7c49e806f21c0b4d9ccbb41e983061a3a1f96419335b29aecf6f65edf1c70184",
@@ -25,17 +25,10 @@
   "$89"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-02T09:26:45+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-03T09:26:36+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -2995,0 +2996 @@",
-   "+Every search API is the best\u2026 when the answers are known\u2014Benchmarks and their limitations",
-   "@@ -2999 +2999,0 @@",
-   "-Brave Place Search API: The Google Maps Alternative That Costs 6\u20137x Less"
-  ]
+  "text_diff": []
  }
 }
