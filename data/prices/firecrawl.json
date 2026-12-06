@@ -2,10 +2,10 @@
  "provider": "firecrawl",
  "name": "Firecrawl",
  "url": "https://www.firecrawl.dev/pricing",
- "fetched_at": "2026-12-05T09:18:13+00:00",
+ "fetched_at": "2026-12-06T09:18:07+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "d34439490fc98968029e69c29191af27fdc4cbcd4fbf2f4405ad36b8819fb730",
+ "text_sha256": "7f2cfe0d5ecbb73a3963797fe60d36e327d2eae765cdb760cc1f73f6eb96274c",
  "text_lines": 751,
  "prices_found": [
   "$ 0 /month",
@@ -30,7 +30,7 @@
   "$99/month billed monthly"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-04T09:20:58+00:00",
+  "previous_fetched_at": "2026-12-05T09:18:13+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
@@ -38,8 +38,8 @@
    "--- ",
    "+++ ",
    "@@ -11 +11 @@",
-   "-216.6K",
-   "+217K"
+   "-217K",
+   "+217.4K"
   ]
  }
 }
