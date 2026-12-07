@@ -3,5 +3,6 @@
  "month": "2026-11",
  "provider": "brightdata",
  "requests": 584,
+ "rolled_over_to": "2026-12",
  "usd_per_1k": 1.5
 }
