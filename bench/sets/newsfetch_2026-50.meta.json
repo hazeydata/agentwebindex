@@ -1,0 +1,11 @@
+{
+ "count": 11,
+ "excluded_count": 5,
+ "expected_source": "article_page",
+ "method": "a",
+ "news_file": "news_2026-50.jsonl",
+ "news_sha": "d96311a10911bcd1301c4dd0bfa3d1097f4ed2d51dadbca4dbaeea6bf8abbbc9",
+ "set": "newsfetch_2026-50",
+ "sha256": "3d8dbc64bbd30a662e2577f56f8ad193c6cf4f4fbc53964e4023956f9d0cd7e7",
+ "url_exact_rows": 16
+}

@@ -1,0 +1,53 @@
+{
+ "method": "a",
+ "news_file": "news_2026-50.jsonl",
+ "news_sha": "d96311a10911bcd1301c4dd0bfa3d1097f4ed2d51dadbca4dbaeea6bf8abbbc9",
+ "rows": [
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
+   "http_status": null,
+   "id": "news-2026-W50-001",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/04/nx-s1-6063602/nvidia-jensen-huang-van-hollen-trump-lutnick",
+   "http_status": null,
+   "id": "news-2026-W50-003",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/04/nx-s1-6063602/nvidia-jensen-huang-van-hollen-trump-lutnick"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony",
+   "http_status": null,
+   "id": "news-2026-W50-008",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/05/nx-s1-6062185/understanding-the-stakes-of-jensen-huangs-heated-appearance-before-congress",
+   "http_status": null,
+   "id": "news-2026-W50-010",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/05/nx-s1-6062185/understanding-the-stakes-of-jensen-huangs-heated-appearance-before-congress"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned",
+   "http_status": 403,
+   "id": "news-2026-W50-015",
+   "reason": "fetch_http_4xx",
+   "url": "https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned"
+  }
+ ],
+ "set": "newsfetch_2026-50"
+}
