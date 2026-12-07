@@ -2,7 +2,7 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-06T09:18:07+00:00",
+ "fetched_at": "2026-12-07T09:23:38+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "6e90026c08e9c78fc31242f8f9395bd0691dd05fd66b195627b8ab80307178b2",
@@ -35,7 +35,7 @@
   "$950/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-05T09:18:13+00:00",
+  "previous_fetched_at": "2026-12-06T09:18:07+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],

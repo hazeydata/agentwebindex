@@ -2,7 +2,7 @@
  "provider": "brave",
  "name": "Brave Search API",
  "url": "https://brave.com/search/api/",
- "fetched_at": "2026-12-06T09:18:07+00:00",
+ "fetched_at": "2026-12-07T09:23:38+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "681f10744af9170031a36d53d945f0c5fd6613d2496099fcc260c6a5ec4c3ed1",
@@ -25,7 +25,7 @@
   "$89"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-05T09:18:13+00:00",
+  "previous_fetched_at": "2026-12-06T09:18:07+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],

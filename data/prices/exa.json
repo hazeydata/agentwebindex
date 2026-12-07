@@ -2,7 +2,7 @@
  "provider": "exa",
  "name": "Exa",
  "url": "https://exa.ai/pricing",
- "fetched_at": "2026-12-06T09:18:07+00:00",
+ "fetched_at": "2026-12-07T09:23:38+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "66491739f4c7706a903f3c616dacd88df8ce1d0c0ebeccb60adaf7527e5186ee",
@@ -39,7 +39,7 @@
   "$7"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-05T09:18:13+00:00",
+  "previous_fetched_at": "2026-12-06T09:18:07+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],
