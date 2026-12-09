@@ -2,11 +2,11 @@
  "provider": "firecrawl",
  "name": "Firecrawl",
  "url": "https://www.firecrawl.dev/pricing",
- "fetched_at": "2026-12-08T09:20:35+00:00",
+ "fetched_at": "2026-12-09T09:24:39+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "b45700a504fc42d11d89acf0cfb3d8c23f81ed424451d42ff2f5930ca0a60982",
- "text_lines": 755,
+ "text_sha256": "3046e7bbac745ce607b0df0d0b4a55f52bbdd8b7251a304cda26cad7f07da75b",
+ "text_lines": 752,
  "prices_found": [
   "$ 0 /month",
   "$ 16 /month",
@@ -30,22 +30,23 @@
   "$99/month billed monthly"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-07T09:23:38+00:00",
+  "previous_fetched_at": "2026-12-08T09:20:35+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -11 +11 @@",
-   "-217.8K",
-   "+218.1K",
-   "@@ -181,0 +182,2 @@",
-   "+Firecrawl Alexandria",
-   "+Finding a data tool is free. Running one costs that tool's listed price in credits, shown before you call it. Needs a team with Alexandria turned on.",
-   "@@ -664,0 +667,2 @@",
-   "+How is Firecrawl Alexandria billed?",
-   "+Finding a Firecrawl Alexandria tool is free. A search with alexandria as its only source, or a Find Tools call, costs 0 credits; add web to the sources and the web results bill as a normal search. Running a tool costs its listed price in credits, which you can check before the call. Government Index and Research Index tools are free. Firecrawl Alexandria works with a signed-in account or an API key on a team that has Alexandria turned on."
+   "@@ -2,3 +1,0 @@",
+   "-Alexandria",
+   "-is here. If it's on for your Firecrawl team, you already have it.",
+   "-See what's inside \u2192",
+   "@@ -11 +8 @@",
+   "-218.1K",
+   "+218.5K",
+   "@@ -698 +695 @@",
+   "-Web Scrape API",
+   "+Web Scraping API"
   ]
  }
 }

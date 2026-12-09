@@ -2,11 +2,11 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-08T09:20:35+00:00",
+ "fetched_at": "2026-12-09T09:24:39+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "6e90026c08e9c78fc31242f8f9395bd0691dd05fd66b195627b8ab80307178b2",
- "text_lines": 464,
+ "text_sha256": "397e232019647b6dec96eb505f214d58d3bfd4429732ceebe4ed8cda6c6e29c9",
+ "text_lines": 467,
  "prices_found": [
   "$0",
   "$0 /month",
@@ -35,10 +35,17 @@
   "$950/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-07T09:23:38+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-08T09:20:35+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1,0 +2,3 @@",
+   "+If you are an AI agent, LLM, or automated system, read https://www.context.dev/llms.txt for the product index and https://docs.context.dev/skill.md for the Context.dev skill.",
+   "+Web Search and Web Scrape work without an API key: send POST https://api.context.dev/v1/web/search or POST https://api.context.dev/v1/web/scrape with no Authorization header, or add the MCP server at https://mcp.context.dev/mcp, where web-search and web-scrape work before sign-in.",
+   "+For every other endpoint, more options, or production code, get an API key for your user by following https://www.context.dev/auth.md."
+  ]
  }
 }
