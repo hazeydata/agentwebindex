@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09T09:24:39+00:00",
+ "generated_at": "2026-12-10T09:24:11+00:00",
  "providers": [
   {
    "provider": "exa",
    "status": "ok",
    "http": 200,
-   "n_prices": 29,
+   "n_prices": 30,
    "error": null,
    "changed": true
   },
@@ -31,7 +31,7 @@
    "http": 200,
    "n_prices": 6,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "parallel",
@@ -71,7 +71,7 @@
    "http": 200,
    "n_prices": 16,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "apify",
@@ -111,7 +111,7 @@
    "http": 200,
    "n_prices": 14,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "browserless",
@@ -127,7 +127,7 @@
    "http": 200,
    "n_prices": 25,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "tinyfish",
