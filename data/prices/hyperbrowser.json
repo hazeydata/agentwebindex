@@ -2,7 +2,7 @@
  "provider": "hyperbrowser",
  "name": "Hyperbrowser",
  "url": "https://www.hyperbrowser.ai/pricing",
- "fetched_at": "2026-12-10T09:24:11+00:00",
+ "fetched_at": "2026-12-11T09:23:21+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "9375d1814d93d67abbfc085b7e7a3c437866822e19772026f61ebaa4a850f84a",
@@ -27,7 +27,7 @@
   "$30 per month"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-09T09:24:39+00:00",
+  "previous_fetched_at": "2026-12-10T09:24:11+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],

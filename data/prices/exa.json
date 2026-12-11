@@ -2,11 +2,11 @@
  "provider": "exa",
  "name": "Exa",
  "url": "https://exa.ai/pricing",
- "fetched_at": "2026-12-10T09:24:11+00:00",
+ "fetched_at": "2026-12-11T09:23:21+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "5bbcdf7d33dbfef8a6beb7fa48b864028a38fb61b2bd239fdf5c1a3998b3bfcc",
- "text_lines": 739,
+ "text_sha256": "6510b4f5827926ef55c92d0d026df266b5dd7ddfb597acc9be2b6737269e6f68",
+ "text_lines": 743,
  "prices_found": [
   "$0.005 / search",
   "$0.012",
@@ -40,28 +40,32 @@
   "$7"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-09T09:24:39+00:00",
+  "previous_fetched_at": "2026-12-10T09:24:11+00:00",
   "changed": true,
-  "prices_added": [
-   "$500"
-  ],
+  "prices_added": [],
   "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -6,3 +6,3 @@",
-   "-Exa Decisions Live Q&A",
-   "-New: Exa Decisions, powered by Jev. Live Q&A with TypeSafe:",
-   "-Register here",
-   "+Exa raises $500M Series D",
-   "+Exa raises $500M Series D to go beyond the web",
-   "+Read more",
-   "@@ -343,0 +344 @@",
-   "+Ask another question about Exa",
-   "@@ -650,0 +652 @@",
-   "+Imagine a world with perfect search",
-   "@@ -651,0 +654 @@",
-   "+Imagine a world with perfect search"
+   "@@ -47,2 +47,2 @@",
+   "-AI Assistants",
+   "-Live web knowledge for personal agents",
+   "+Personal Agents",
+   "+Live web knowledge for AI assistants",
+   "@@ -65,0 +66,2 @@",
+   "+Insurance",
+   "+Underwriting, claims, and monitoring",
+   "@@ -91 +93 @@",
+   "-Introducing Exa Agent Ultra \u2014 A New Frontier for Deep Research",
+   "+Introducing Exa 3.1",
+   "@@ -132,2 +134,2 @@",
+   "-AI Assistants",
+   "-Live web knowledge for personal agents",
+   "+Personal Agents",
+   "+Live web knowledge for AI assistants",
+   "@@ -150,0 +153,2 @@",
+   "+Insurance",
+   "+Underwriting, claims, and monitoring"
   ]
  }
 }
