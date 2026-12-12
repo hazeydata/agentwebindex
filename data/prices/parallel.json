@@ -2,7 +2,7 @@
  "provider": "parallel",
  "name": "Parallel",
  "url": "https://parallel.ai/pricing",
- "fetched_at": "2026-12-11T09:23:21+00:00",
+ "fetched_at": "2026-12-12T09:21:08+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "968694f97bc9428af0ae307e4ada7688513636cd46be119726d3c64a6b6846e5",
@@ -29,39 +29,10 @@
   "$80"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-10T09:24:11+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-11T09:23:21+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -1,0 +2,10 @@",
-   "+Announcing Parallel for Personal Agents.",
-   "+Read the launch post.",
-   "+[",
-   "+Read the launch post.",
-   "+]",
-   "+(",
-   "+https://parallel.ai/blog/personal-agents",
-   "+)",
-   "+Announcing Parallel for Personal Agents.",
-   "+Read the launch post.",
-   "@@ -749,0 +760,7 @@",
-   "+Personal Agents",
-   "+[",
-   "+Personal Agents",
-   "+]",
-   "+(",
-   "+https://parallel.ai/solutions/personal-agents",
-   "+)",
-   "@@ -1177,0 +1195,6 @@",
-   "+[",
-   "+Personal Agents",
-   "+]",
-   "+(",
-   "+https://parallel.ai/solutions/personal-agents",
-   "+)"
-  ]
+  "text_diff": []
  }
 }

@@ -2,11 +2,11 @@
  "provider": "steel",
  "name": "Steel",
  "url": "https://steel.dev/pricing",
- "fetched_at": "2026-12-11T09:23:21+00:00",
+ "fetched_at": "2026-12-12T09:21:08+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "5e5558ab8b31967d572fa264bb1d04ac8bbce469110752472517dcdc61908d49",
- "text_lines": 269,
+ "text_sha256": "57e17b4b1990d83994edd7264b50138d374c1e27aebf99c905f0c8516f6b8a31",
+ "text_lines": 271,
  "prices_found": [
   "$0 per month",
   "$0.08",
@@ -24,10 +24,16 @@
   "$6/GB"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-10T09:24:11+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-11T09:23:21+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1,0 +2,2 @@",
+   "+Skip to content",
+   "+Skip to content"
+  ]
  }
 }

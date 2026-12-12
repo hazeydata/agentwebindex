@@ -2,7 +2,7 @@
  "provider": "exa",
  "name": "Exa",
  "url": "https://exa.ai/pricing",
- "fetched_at": "2026-12-11T09:23:21+00:00",
+ "fetched_at": "2026-12-12T09:21:08+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "6510b4f5827926ef55c92d0d026df266b5dd7ddfb597acc9be2b6737269e6f68",
@@ -40,32 +40,10 @@
   "$7"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-10T09:24:11+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-11T09:23:21+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -47,2 +47,2 @@",
-   "-AI Assistants",
-   "-Live web knowledge for personal agents",
-   "+Personal Agents",
-   "+Live web knowledge for AI assistants",
-   "@@ -65,0 +66,2 @@",
-   "+Insurance",
-   "+Underwriting, claims, and monitoring",
-   "@@ -91 +93 @@",
-   "-Introducing Exa Agent Ultra \u2014 A New Frontier for Deep Research",
-   "+Introducing Exa 3.1",
-   "@@ -132,2 +134,2 @@",
-   "-AI Assistants",
-   "-Live web knowledge for personal agents",
-   "+Personal Agents",
-   "+Live web knowledge for AI assistants",
-   "@@ -150,0 +153,2 @@",
-   "+Insurance",
-   "+Underwriting, claims, and monitoring"
-  ]
+  "text_diff": []
  }
 }
