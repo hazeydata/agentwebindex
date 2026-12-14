@@ -1,0 +1,62 @@
+{
+ "method": "a",
+ "news_file": "news_2026-51.jsonl",
+ "news_sha": "0b24fc78b8b5654edb00e24d9a34ecc48b9cd497559a2784d5f77e3005764451",
+ "rows": [
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/sections/planet-money/2026/12/11/nx-s1-6072179/will-this-law-lower-your-electricity-bill",
+   "http_status": null,
+   "id": "news-2026-W51-001",
+   "reason": "timeout",
+   "url": "https://www.npr.org/sections/planet-money/2026/12/11/nx-s1-6072179/will-this-law-lower-your-electricity-bill"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/12/nx-s1-6073189/hackers-target-state-services-like-payroll-and-unemployment-as-ai-exposes-flaws",
+   "http_status": null,
+   "id": "news-2026-W51-005",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/12/nx-s1-6073189/hackers-target-state-services-like-payroll-and-unemployment-as-ai-exposes-flaws"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/13/g-s1-158884/nun-rape-faith-india-clothing",
+   "http_status": null,
+   "id": "news-2026-W51-009",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/13/g-s1-158884/nun-rape-faith-india-clothing"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+   "http_status": 403,
+   "id": "news-2026-W51-012",
+   "reason": "fetch_http_4xx",
+   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage",
+   "http_status": null,
+   "id": "news-2026-W51-013",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage"
+  },
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/13/nx-s1-6065237/supreme-court-ruling-prison",
+   "http_status": null,
+   "id": "news-2026-W51-014",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/13/nx-s1-6065237/supreme-court-ruling-prison"
+  }
+ ],
+ "set": "newsfetch_2026-51"
+}
