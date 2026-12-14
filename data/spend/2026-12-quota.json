@@ -2,14 +2,14 @@
  "month": "2026-12",
  "over_free_units": 0,
  "used": {
-  "apify_usd_cents": 56.54400000000007,
-  "brightdata": 119,
-  "browserless": 11,
-  "exa": 16,
+  "apify_usd_cents": 69.77700000000009,
+  "brightdata": 235,
+  "browserless": 26,
+  "exa": 37,
   "firecrawl": 32,
-  "tavily": 32,
-  "tinyfish_fetch": 11,
-  "tinyfish_search": 16
+  "tavily": 74,
+  "tinyfish_fetch": 26,
+  "tinyfish_search": 37
  },
  "windows": {
   "apify_usd_cents": "2026-11-16"
