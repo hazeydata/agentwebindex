@@ -2,10 +2,10 @@
  "provider": "apify",
  "name": "Apify",
  "url": "https://apify.com/pricing",
- "fetched_at": "2026-12-14T09:27:42+00:00",
+ "fetched_at": "2026-12-15T09:24:42+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "2bd23ef3d0d02ba0c9ede56e4002b48a3972ee6743e8da30dd94021700d2457f",
+ "text_sha256": "a99490f70bf6d96a63be4d042b54fc6bdc825802e978a937206e76be5af3b9ca",
  "text_lines": 584,
  "prices_found": [
   "$0",
@@ -45,13 +45,13 @@
   "$1.25 / 1",
   "$1.5 / 1",
   "$1.7 / 1",
+  "$1.9",
   "$100",
   "$150 / hour",
   "$19",
   "$19 / month",
   "$199",
   "$199 / month",
-  "$2",
   "$2 / 1",
   "$2.30",
   "$2.5 / 1",
@@ -70,16 +70,23 @@
   "$999 / month"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-13T09:21:35+00:00",
+  "previous_fetched_at": "2026-12-14T09:27:42+00:00",
   "changed": true,
-  "prices_added": [],
-  "prices_removed": [],
+  "prices_added": [
+   "$1.9"
+  ],
+  "prices_removed": [
+   "$2"
+  ],
   "text_diff": [
    "--- ",
    "+++ ",
    "@@ -28 +28 @@",
-   "-Browse 158,220 Actors",
-   "+Browse 158,048 Actors"
+   "-Browse 158,048 Actors",
+   "+Browse 159,757 Actors",
+   "@@ -64 +64 @@",
+   "-$2M paid out last month. Many developers earn over $3k.",
+   "+$1.9M paid out last month. Many developers earn over $3k."
   ]
  }
 }

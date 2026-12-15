@@ -2,10 +2,10 @@
  "provider": "browserbase",
  "name": "Browserbase",
  "url": "https://www.browserbase.com/pricing",
- "fetched_at": "2026-12-14T09:27:42+00:00",
+ "fetched_at": "2026-12-15T09:24:42+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "e6b6c58a1fdca019cf6d70aa3fb2cb8bfa1d63b2e20d0aed796cdf5e7c2c68c2",
+ "text_sha256": "d78bed4b00735cf602d32be0fdc509081a6f28be218d93de30c4ddfa91f1a643",
  "text_lines": 469,
  "prices_found": [
   "$0.10/browser hr",
@@ -35,10 +35,20 @@
   "$99/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-13T09:21:35+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-14T09:27:42+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -414,3 +414,3 @@",
+   "-: EU Central, UK",
+   "-Asia Pacific",
+   "-: Available upon request for enterprise customers",
+   "+: EU Central",
+   "+Asia",
+   "+: Asia Pacific (Singapore)"
+  ]
  }
 }

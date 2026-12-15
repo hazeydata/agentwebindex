@@ -2,11 +2,11 @@
  "provider": "tinyfish",
  "name": "TinyFish Search + Fetch",
  "url": "https://www.tinyfish.ai/pricing",
- "fetched_at": "2026-12-14T09:27:42+00:00",
+ "fetched_at": "2026-12-15T09:24:42+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "356092778c17332b1bbe8f33d690ed5f384c273b9730c34d9ae8be2a07aa162e",
- "text_lines": 265,
+ "text_sha256": "240d532ea7ada034a9637005ec518ab66f1d8f7c0ab2c01ef34af2a460aa99cb",
+ "text_lines": 269,
  "prices_found": [
   "$0",
   "$0.00 per request",
@@ -21,10 +21,19 @@
   "$8"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-13T09:21:35+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-14T09:27:42+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -8,0 +9,2 @@",
+   "+TinyResearch",
+   "+Cited reports from the live web",
+   "@@ -55,0 +58,2 @@",
+   "+TinyResearch",
+   "+Cited reports from the live web"
+  ]
  }
 }
