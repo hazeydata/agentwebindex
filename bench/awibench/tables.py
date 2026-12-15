@@ -81,7 +81,7 @@ def strip_held(doc, held):
     """Remove held providers from every published section of a latest.json doc (run logs under bench/runs keep them)."""
     if not held: return doc
     for kind in doc["tables"]: doc["tables"][kind] = [r for r in doc["tables"][kind] if r["provider"] not in held]
-    for k in ("freshness", "not_run_yet", "skips", "freshness_notes"):
+    for k in ("freshness", "not_run_yet", "skips", "freshness_notes", "not_run"):
         if k in doc: doc[k] = [r for r in doc[k] if r.get("provider") not in held]
     if isinstance(doc.get("run_summary"), dict):
         doc["run_summary"] = doc["run_summary"] | {"providers": [p for p in doc["run_summary"]["providers"] if p["provider"] not in held]}
@@ -119,8 +119,8 @@ def run_providers(runs_dir, pricing=None, tos=None, cfg=None):
     return sorted({f.parent.name for f in Path(runs_dir).glob("*/*/*.jsonl")} - rowless(pricing or {}, tos, cfg))
 
 def missing_from_latest(doc, runs_dir, pricing=None, tos=None, cfg=None):
-    """AWI-W47-BASE-RUN-001 guard: run providers with no row in any doc["tables"][kind]. Empty list = every provider that ran is shown."""
-    shown = {r["provider"] for t in ((doc or {}).get("tables") or {}).values() for r in t}
+    """AWI-W47-BASE-RUN-001 guard: run providers with no row in any doc["tables"][kind]. Empty list = every provider that ran is shown (a doc["not_run"] entry counts as shown)."""
+    shown = {r["provider"] for t in ((doc or {}).get("tables") or {}).values() for r in t} | {e["provider"] for e in (doc or {}).get("not_run") or []}
     return [pid for pid in run_providers(runs_dir, pricing, tos, cfg) if pid not in shown]
 
 def build(runs_dir, pricing, sets_dir=None, tos=None, cfg=None):
@@ -189,6 +189,10 @@ def build(runs_dir, pricing, sets_dir=None, tos=None, cfg=None):
                 fr = freshness.freshness(rows, probes, run_at, set_name.removeprefix("news_"), main[0][1]["set_sha"])
                 doc["freshness"].append({"provider": pid, "set": set_name, "run_date": run_date, "flags": week_labels(main[0][1].get("set_rows"), cfg), "n": fr["n"], "week": fr["week"], "set_sha": fr["set_sha"],
                                          **{k: _cell(fr[k], _refs(rel, used)) for k in ("fresh_hit_at_10", "median_lag_h", "censored_share")}})
+    doc["not_run"] = [{"provider": pid, "category": kind, "run_date": d, "status": "not_run", "reason": reason}
+                      for pid, ds in ((cfg or {}).get("not_run") or {}).items() if pid not in excluded
+                      for d, ks in (ds or {}).items() for kind, reason in (ks or {}).items()]
+    doc["not_run"].sort(key=lambda e: (e["run_date"], e["provider"], e["category"]))
     doc["grader_version"] = checks.GRADER_VERSION
     doc["has_results"] = any(r["attempted"]["v"] for t in doc["tables"].values() for r in t)
     return doc
