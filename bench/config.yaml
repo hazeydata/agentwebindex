@@ -113,6 +113,8 @@
   "apify": {"2026-10-26": {
    "search": "Preliminary retest (AWI-RUN-2026-10-26): apify/rag-web-browser re-run with a longer 240 s timeout (rag-raw-http-t240). One run, n=21 news queries; the numbers describe this run only.",
    "browser": "Preliminary retest (AWI-RUN-2026-10-26): first run of apify/web-fetch on the newsfetch article URLs. One run, n=21; the numbers describe this run only."}}},
+ "not_run": {"firecrawl": {"2026-12-14": {"search": "not run W51 (plan cancelled Dec 14)"}}},
+ "not_run_note": "AWI-W51-BASE-RUN-001: Fred cancelled the Firecrawl plan on Dec 14, 2026, 2:29 AM ET (\"We don't need firecrawl anymore\", relayed by chief). A (provider, run_date, category) listed in not_run makes no call of any kind (runner.gate returns status not_run before the key, cap or shared-meter checks) and tables.build lists it under latest.json not_run. Its cells are never filled from older weeks; older weeks' native rows stay as published. Add one entry per run date until the owner retires the provider.",
  "spend_budget": {"brightdata": {"usd_per_1k": 1.5, "stop_usd": 4.0, "cap_usd": 5.0, "spend_file": "bench/spend/brightdata-YYYY-MM.json",
                   "note": "Side Hustle CEO, Fred-approved hard cap $5/month. Before each request the month-to-date estimate (requests x $1.50/1K) is checked; the run stops as stale_budget when it is already at $4.00 or the next request would take it past $4.00. Billing follows the status-line rule (0 for no response or HTTP 401, ASSUMPTION, accepted by the CEO)."}},
  "month1_decision": "Side Hustle CEO 2026-10-15: month one runs only on the free monthly quotas of these providers; all others are skipped with a logged reason",

@@ -307,10 +307,12 @@ def live_gated(pid, t_e, fg):
     live_run_allowed key: such a provider is called only if guard.live_allowed() is True."""
     return pid in guard.LIVE_GATED or pid in guard.KEYLESS or t_e.get(gates.REQUIRED_FLAG) is True or bool(fg and "live_run_allowed" in fg)
 
-def gate(p, kind, pr, tos, cfg, env, adapters):
+def gate(p, kind, pr, tos, cfg, env, adapters, run_date=None):
     """The skip checks for one (provider, category), in run order. None = it will be called; else the summary status/reason.
-    run() and check_run() both use it, so the R41 projection plans exactly the providers the run calls."""
+    run() and check_run() both use it, so the R41 projection plans exactly the providers the run calls. First check: config not_run (owner-set, no call of any kind)."""
     pid = p["id"]; t_e = tos.get(pid) or {}
+    nr = run_date and ((((cfg.get("not_run") or {}).get(pid) or {}).get(run_date) or {}).get(kind))
+    if nr and isinstance(nr, str): return {"status": "not_run", "reason": f"{nr}; no call made (config not_run)"}
     if not gates.vendor_confirmed(t_e):   # R10: gated and unconfirmed -> never called, whatever the key/config say
         return {"status": "skipped_no_vendor_confirmation", "reason": "tos_matrix vendor confirmation required and not recorded; no call made"}
     fc = forbidden_clause(t_e)
@@ -476,7 +478,7 @@ def check_run(*, providers, sets, pricing, tos, adapters, cfg, env, ledger, spen
             pid = p["id"]; fg = (cfg.get("free_tier_guard") or {}).get(pid)
             for kind in p["categories"]:
                 pr = (pricing.get(pid) or {}).get(kind) or {}
-                if gate(p, kind, pr, tos, cfg, env, adapters) is not None: continue
+                if gate(p, kind, pr, tos, cfg, env, adapters, run_date=run_date) is not None: continue
                 pool = pr["free_tier"].get("pool") or pid
                 mb = (cfg.get("meter_budget") or {}).get(pid); mb = mb if mb and mb.get("pool") == pool else None
                 row = plan.setdefault((pid, pool), {"pid": pid, "pool": pool, "fg": fg, "mb": mb, "kinds": {}, "unknown": None})
@@ -650,7 +652,7 @@ def run(*, providers, sets, pricing, tos, adapters, cfg, runs_dir, ledger_path, 
             if pstop:   # AC5: a 401/403/402 (or Apify payment/usage-limit error) stops the whole provider, every category
                 summary["providers"].append(base | {"status": pstop["status"], "calls": 0, "data_calls": 0, "reason": f"provider stopped earlier this run: {pstop['reason']}"}); continue
             t_e = tos.get(pid) or {}; fg = (cfg.get("free_tier_guard") or {}).get(pid)
-            skip = gate(p, kind, pr, tos, cfg, env, adapters)
+            skip = gate(p, kind, pr, tos, cfg, env, adapters, run_date=run_date)
             if skip: summary["providers"].append(base | skip); continue
             key = "keyless" if pid in guard.KEYLESS else env.get(p["key_env"]); fn = (adapters.get(pid) or {}).get(kind)
             pool = pr["free_tier"].get("pool") or pid; quota = pr["free_tier"]["units_per_month"] if pr["free_tier"].get("units_per_month") is not None else pr["free_tier"]["units_per_hour"]   # AC24 keyless

@@ -5471,7 +5471,7 @@ class FirecrawlV2(unittest.TestCase):   # Firecrawl v1 returns HTTP 410 from 202
 
 class LatestHasEveryRunProvider(unittest.TestCase):
     """AWI-W47-BASE-RUN-001 (W46 leftover 5): a provider with a run log under bench/runs (and not excluded/held) always has a row in latest.json."""
-    STAGED = SITE / "data/benchmarks/staged/latest-2026-50.json"
+    STAGED = SITE / "data/benchmarks/staged/latest-2026-51.json"
     def _real(self):   # the same pricing, sets, tos and config tables.main uses
         return (tables.load_pricing(BENCH / "pricing.yaml"), BENCH / "sets", load_yaml(BENCH / "tos_matrix.yaml")["providers"], load_yaml(BENCH / "config.yaml"))
     def _native(self, doc):
@@ -5484,9 +5484,11 @@ class LatestHasEveryRunProvider(unittest.TestCase):
         self.assertTrue(self.STAGED.exists(), f"staged regeneration {self.STAGED} is required and absent")
         pricing, _, tos, cfg = self._real(); doc = json.loads(self.STAGED.read_text())
         self.assertEqual(tables.missing_from_latest(doc, BENCH / "runs", pricing, tos, cfg), []); self._native(doc)
+        self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-14", "status": "not_run", "reason": "not run W51 (plan cancelled Dec 14)"}, doc["not_run"])
     def test_planted_missing_firecrawl_is_reported(self):   # the guard really fails when a run provider's rows are gone
         pricing, _, tos, cfg = self._real(); doc = json.loads(self.STAGED.read_text())
         for kind in doc["tables"]: doc["tables"][kind] = [r for r in doc["tables"][kind] if r["provider"] != "firecrawl"]
+        doc["not_run"] = [e for e in doc.get("not_run", []) if e["provider"] != "firecrawl"]
         self.assertEqual(tables.missing_from_latest(doc, BENCH / "runs", pricing, tos, cfg), ["firecrawl"])
     def test_synthetic_run_log_without_row_is_reported(self):
         runs = self.tmp_path / "runs"; day = runs / "2026-11-16"
@@ -5495,3 +5497,27 @@ class LatestHasEveryRunProvider(unittest.TestCase):
         doc = {"tables": {"search": [{"provider": "alpha"}], "scrape": [], "browser": []}}
         self.assertEqual(tables.run_providers(runs), ["alpha", "beta"]); self.assertEqual(tables.missing_from_latest(doc, runs), ["beta"])
         self.assertEqual(tables.missing_from_latest(doc, runs, cfg={"publish_hold": ["beta"]}), [])   # a held provider is intentionally rowless
+
+
+class NotRunConfig(unittest.TestCase):
+    """AWI-W51-BASE-RUN-001: config not_run = {provider: {run_date: {category: reason}}} makes no call of any kind and is listed in latest.json."""
+    NR = {"alpha": {"2026-12-14": {"search": "not run W51 (x)"}}}
+    def test_gate_returns_not_run_only_for_the_listed_cell(self):
+        p = {"id": "alpha", "key_env": "ALPHA_KEY", "categories": ["search", "scrape"]}; cfg = {"not_run": self.NR}
+        g = lambda kind, rd, c=cfg: runner.gate(p, kind, {}, {}, c, {"ALPHA_KEY": "k"}, {}, run_date=rd)
+        self.assertEqual(g("search", "2026-12-14"), {"status": "not_run", "reason": "not run W51 (x); no call made (config not_run)"})
+        self.assertNotEqual((g("search", "2026-12-21") or {}).get("status"), "not_run"); self.assertNotEqual((g("scrape", "2026-12-14") or {}).get("status"), "not_run")
+        self.assertNotEqual((g("search", None) or {}).get("status"), "not_run"); self.assertNotEqual((g("search", "2026-12-14", {}) or {}).get("status"), "not_run")
+    def test_build_lists_not_run(self):
+        doc = tables.build(self.tmp_path / "runs", {}, cfg={"not_run": self.NR})
+        self.assertEqual(doc["not_run"], [{"provider": "alpha", "category": "search", "run_date": "2026-12-14", "status": "not_run", "reason": "not run W51 (x)"}])
+        self.assertEqual(tables.build(self.tmp_path / "runs", {})["not_run"], [])
+    def test_strip_held_removes_held_not_run(self):
+        doc = {"tables": {"search": [], "scrape": [], "browser": []}, "not_run": [{"provider": "alpha", "category": "search"}, {"provider": "beta", "category": "search"}]}
+        self.assertEqual([e["provider"] for e in tables.strip_held(doc, {"alpha"})["not_run"]], ["beta"])
+    def test_missing_from_latest_counts_not_run_as_shown(self):
+        runs = self.tmp_path / "runs"; day = runs / "2026-12-14"
+        for pid in ("alpha", "beta"): (day / pid).mkdir(parents=True); (day / pid / "news_2026-51.jsonl").write_text(json.dumps({"status": "pass"}) + "\n")
+        doc = {"tables": {"search": [{"provider": "alpha"}], "scrape": [], "browser": []}}
+        self.assertEqual(tables.missing_from_latest(doc, runs), ["beta"])
+        self.assertEqual(tables.missing_from_latest(doc | {"not_run": [{"provider": "beta", "category": "search"}]}, runs), [])
