@@ -2,10 +2,10 @@
  "provider": "brightdata",
  "name": "Bright Data Web Unlocker",
  "url": "https://brightdata.com/pricing/web-unlocker",
- "fetched_at": "2026-12-15T09:24:42+00:00",
+ "fetched_at": "2026-12-16T09:18:43+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "180190aca92893cd1269dc1b6cb8bf724b4547413af5445e70018f0d876cc934",
+ "text_sha256": "7a69fea9fba5d5dbd3c591ae3bbeed021d69e3244532a8534f42cb9d9d34ecc4",
  "text_lines": 370,
  "prices_found": [
   "$ 1.3 /1K additional reques",
@@ -26,10 +26,25 @@
   "$500"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-14T09:27:42+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-15T09:24:42+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -6,3 +6,2 @@",
+   "-Espa\u00f1ol",
+   "-Deutsch",
+   "-Fran\u00e7ais",
+   "+\u7b80\u4f53\u4e2d\u6587",
+   "+\ud55c\uad6d\uc5b4",
+   "@@ -11,2 +10,3 @@",
+   "-\u7b80\u4f53\u4e2d\u6587",
+   "-\ud55c\uad6d\uc5b4",
+   "+Fran\u00e7ais",
+   "+Deutsch",
+   "+Espa\u00f1ol"
+  ]
  }
 }

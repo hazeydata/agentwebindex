@@ -2,10 +2,10 @@
  "provider": "linkup",
  "name": "Linkup",
  "url": "https://www.linkup.so/pricing",
- "fetched_at": "2026-12-15T09:24:42+00:00",
+ "fetched_at": "2026-12-16T09:18:43+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "df602702d2ce13ce90cde28462ce37492ac4cdcb162a56fc7440c8fc8fe83a0a",
+ "text_sha256": "72c848930cff0a20549ff8295a81cf95e5382b826be85e752862948107384ac5",
  "text_lines": 89,
  "prices_found": [
   "$0.001",
@@ -16,10 +16,19 @@
   "$20,000"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-14T09:27:42+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-15T09:24:42+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -44 +44 @@",
+   "-SOC 2 Type II included on all plans. ZDR available with the Enterprise plan.",
+   "+ISO 27001 and SOC 2 Type II certified on all plans. ZDR available with the Enterprise plan.",
+   "@@ -61 +61 @@",
+   "-ZDR / SOC 2 Type II / SLA",
+   "+ISO 27001 / SOC 2 Type II / ZDR / SLA"
+  ]
  }
 }
