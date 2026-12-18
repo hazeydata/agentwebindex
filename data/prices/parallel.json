@@ -2,10 +2,10 @@
  "provider": "parallel",
  "name": "Parallel",
  "url": "https://parallel.ai/pricing",
- "fetched_at": "2026-12-17T09:18:04+00:00",
+ "fetched_at": "2026-12-18T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "968694f97bc9428af0ae307e4ada7688513636cd46be119726d3c64a6b6846e5",
+ "text_sha256": "0996d011ceeb0ac680d7134194f0c66be4375f45083dc12391b870f9f144dff3",
  "text_lines": 1312,
  "prices_found": [
   "$1 per 1",
@@ -29,10 +29,16 @@
   "$80"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-16T09:18:43+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -306 +306 @@",
+   "-$1",
+   "+From $1"
+  ]
  }
 }

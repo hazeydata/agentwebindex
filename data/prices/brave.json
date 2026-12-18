@@ -2,10 +2,10 @@
  "provider": "brave",
  "name": "Brave Search API",
  "url": "https://brave.com/search/api/",
- "fetched_at": "2026-12-17T09:18:04+00:00",
+ "fetched_at": "2026-12-18T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "bbbc6e0ed0ddd54176b903d0f1a1978c6b67c20447dada3ec0c205d082edb39d",
+ "text_sha256": "cc40c9739253443bd9cf1b7cbd258c3c6a9a03dae58536ad389d84b5d84e4f82",
  "text_lines": 3135,
  "prices_found": [
   "$0",
@@ -25,10 +25,17 @@
   "$89"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-16T09:18:43+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2995,0 +2996 @@",
+   "+From chat to plan: Introducing Boards in Ask Brave",
+   "@@ -2999 +2999,0 @@",
+   "-How Google\u2019s anti-scraping move became our problem (and how we solved it in a user-first way)"
+  ]
  }
 }

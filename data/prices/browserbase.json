@@ -2,7 +2,7 @@
  "provider": "browserbase",
  "name": "Browserbase",
  "url": "https://www.browserbase.com/pricing",
- "fetched_at": "2026-12-17T09:18:04+00:00",
+ "fetched_at": "2026-12-18T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "55441760978e99b0a9450121515627f272bc181c48ef7c1edb163d62d3dffcd7",
@@ -35,16 +35,10 @@
   "$99/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-16T09:18:43+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -309 +309 @@",
-   "-Stealth Mode",
-   "+Verified / Bot detection"
-  ]
+  "text_diff": []
  }
 }

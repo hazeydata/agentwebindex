@@ -2,10 +2,10 @@
  "provider": "apify",
  "name": "Apify",
  "url": "https://apify.com/pricing",
- "fetched_at": "2026-12-17T09:18:04+00:00",
+ "fetched_at": "2026-12-18T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "3f3123c8cb9783ca0fc02aea6c91910f797fa62d0fbd35b6381bcaf23e4183a2",
+ "text_sha256": "2e352de211daff477082dd588f29a53b586145a0688837948bbfda8707560b08",
  "text_lines": 596,
  "prices_found": [
   "$0",
@@ -71,47 +71,16 @@
   "$999 / month"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-16T09:18:43+00:00",
+  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
   "changed": true,
-  "prices_added": [
-   "$0.10 / 1",
-   "$0.13 / 1",
-   "$0.15 / 1"
-  ],
-  "prices_removed": [
-   "$1 / 1",
-   "$1.25 / 1",
-   "$1.5 / 1"
-  ],
+  "prices_added": [],
+  "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -1 +1 @@",
-   "-Apify pricing - start small, pay as you grow \u00b7 Apify",
-   "+Apify pricing - value from the web, priced for any volume \u00b7 Apify",
    "@@ -28 +28 @@",
-   "-Browse 165,445 Actors",
-   "+Browse 165,983 Actors",
-   "@@ -92 +92 @@",
-   "-Start small, pay as you grow",
-   "+Value from the web, priced for any volume",
-   "@@ -336,8 +336,8 @@",
-   "-$1.5",
-   "-/ 1,000 requests",
-   "-$1.5",
-   "-/ 1,000 requests",
-   "-$1.25",
-   "-/ 1,000 requests",
-   "-$1",
-   "-/ 1,000 requests",
-   "+$0.15",
-   "+/ 1,000 units",
-   "+$0.15",
-   "+/ 1,000 units",
-   "+$0.13",
-   "+/ 1,000 units",
-   "+$0.10",
-   "+/ 1,000 units"
+   "-Browse 165,983 Actors",
+   "+Browse 166,154 Actors"
   ]
  }
 }

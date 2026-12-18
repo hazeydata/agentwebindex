@@ -2,7 +2,7 @@
  "provider": "linkup",
  "name": "Linkup",
  "url": "https://www.linkup.so/pricing",
- "fetched_at": "2026-12-17T09:18:04+00:00",
+ "fetched_at": "2026-12-18T09:18:47+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "87d102ebb8e349bd95f1240127f1358e2ad70d52d9592090983217265972910e",
@@ -19,42 +19,10 @@
   "$20,000"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-16T09:18:43+00:00",
-  "changed": true,
-  "prices_added": [
-   "$0.011",
-   "$0.05",
-   "$0.055"
-  ],
+  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
+  "changed": false,
+  "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -2 +2 @@",
-   "-SPARSEUP v2 is live - Linkup's powerful open-source sparse embedding model.",
-   "+Linkup Rewind is live - search the web as it was in the past.",
-   "@@ -24,0 +25 @@",
-   "+$0.005 - $0.011",
-   "@@ -25,0 +27 @@",
-   "+Flash (alpha)",
-   "@@ -31,0 +34,7 @@",
-   "+<200ms",
-   "+/",
-   "+Synchronous",
-   "+Starting at",
-   "+<1s",
-   "+/",
-   "+Synchronous",
-   "@@ -32,0 +42,2 @@",
-   "+Synchronous",
-   "+5-20s /",
-   "@@ -35,0 +47,3 @@",
-   "+$0.005 - $0.006",
-   "+$0.005 - $0.006",
-   "+$0.05 - $0.055",
-   "@@ -65 +79 @@",
-   "-Web Search API",
-   "+Web search"
-  ]
+  "text_diff": []
  }
 }

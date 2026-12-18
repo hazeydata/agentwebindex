@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T09:18:04+00:00",
+ "generated_at": "2026-12-18T09:18:47+00:00",
  "providers": [
   {
    "provider": "exa",
@@ -23,7 +23,7 @@
    "http": 200,
    "n_prices": 15,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "linkup",
@@ -31,7 +31,7 @@
    "http": 200,
    "n_prices": 9,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "parallel",
@@ -39,7 +39,7 @@
    "http": 200,
    "n_prices": 19,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "serper",
@@ -71,7 +71,7 @@
    "http": 200,
    "n_prices": 16,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "apify",
@@ -95,7 +95,7 @@
    "http": 200,
    "n_prices": 10,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "browserbase",
@@ -103,7 +103,7 @@
    "http": 200,
    "n_prices": 25,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "steel",
@@ -111,7 +111,7 @@
    "http": 200,
    "n_prices": 14,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "browserless",
@@ -127,15 +127,15 @@
    "http": 200,
    "n_prices": 14,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "tinyfish",
    "status": "ok",
    "http": 200,
-   "n_prices": 11,
+   "n_prices": 26,
    "error": null,
-   "changed": false
+   "changed": true
   }
  ]
 }
