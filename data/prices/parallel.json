@@ -2,10 +2,10 @@
  "provider": "parallel",
  "name": "Parallel",
  "url": "https://parallel.ai/pricing",
- "fetched_at": "2026-12-18T09:18:47+00:00",
+ "fetched_at": "2026-12-19T09:18:08+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "0996d011ceeb0ac680d7134194f0c66be4375f45083dc12391b870f9f144dff3",
+ "text_sha256": "282e565fb9729ae609b3e010d8c5f60fba2dd2559038713e83affc588a862590",
  "text_lines": 1312,
  "prices_found": [
   "$1 per 1",
@@ -29,16 +29,19 @@
   "$80"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
+  "previous_fetched_at": "2026-12-18T09:18:47+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
   "text_diff": [
    "--- ",
    "+++ ",
-   "@@ -306 +306 @@",
-   "-$1",
-   "+From $1"
+   "@@ -523 +523 @@",
+   "-SOC 2 Type 2",
+   "+SOC 2 Type II",
+   "@@ -529 +529 @@",
+   "-SOC 2 Type 2",
+   "+SOC 2 Type II"
   ]
  }
 }

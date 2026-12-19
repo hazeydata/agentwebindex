@@ -2,21 +2,29 @@
  "provider": "tavily",
  "name": "Tavily",
  "url": "https://www.tavily.com/pricing",
- "fetched_at": "2026-12-18T09:18:47+00:00",
+ "fetched_at": "2026-12-19T09:18:08+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "ff37568e5e59b4e9c9bceded41b02022939af7778daa18f891a23e275f42fbd4",
- "text_lines": 191,
+ "text_sha256": "1c8e0c7f9aeedc557a4dd94ce782717ae440e110ec7ae197d0c703ef3431265e",
+ "text_lines": 194,
  "prices_found": [
   "$ 0",
   "$0.008 / credit",
   "$30"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-18T09:18:47+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -38,0 +39,2 @@",
+   "+Healthcare",
+   "+Cited evidence for clinical research.",
+   "@@ -163,0 +166 @@",
+   "+Healthcare"
+  ]
  }
 }

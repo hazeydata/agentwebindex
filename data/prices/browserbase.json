@@ -2,13 +2,14 @@
  "provider": "browserbase",
  "name": "Browserbase",
  "url": "https://www.browserbase.com/pricing",
- "fetched_at": "2026-12-18T09:18:47+00:00",
+ "fetched_at": "2026-12-19T09:18:08+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "55441760978e99b0a9450121515627f272bc181c48ef7c1edb163d62d3dffcd7",
- "text_lines": 469,
+ "text_sha256": "a1981c442d8fbf4928d294b7124c6db35f981c990b8d051c5c343ed31084e28d",
+ "text_lines": 475,
  "prices_found": [
   "$0.10/browser hr",
+  "$0.12 per browser hour",
   "$0.12/browser hr",
   "$0.20/ browser hr",
   "$0.24/ browser hr",
@@ -35,10 +36,22 @@
   "$99/mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-17T09:18:04+00:00",
-  "changed": false,
-  "prices_added": [],
+  "previous_fetched_at": "2026-12-18T09:18:47+00:00",
+  "changed": true,
+  "prices_added": [
+   "$0.12 per browser hour"
+  ],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -429,0 +430,6 @@",
+   "+Can my agent pay for browsers without an API key?",
+   "+Yes. Agents can create a browser session and pay per use with no account or API key, through x402 (USDC on Base or Solana) or MPP (on Stripe Tempo). Sessions cost $0.12 per browser hour. Start with the",
+   "+MPP quickstart",
+   "+or the",
+   "+x402 quickstart",
+   "+."
+  ]
  }
 }
