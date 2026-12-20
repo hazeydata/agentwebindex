@@ -2,7 +2,7 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-19T09:18:08+00:00",
+ "fetched_at": "2026-12-20T09:17:42+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "91140ce281610e2a6d3eff626b0993554482987da961fb113fdaec588e9a6afc",
@@ -24,22 +24,10 @@
   "$90,"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-18T09:18:47+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-19T09:18:08+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -3 +3 @@",
-   "-Web search and Web Scrape work without an API key: send POST https://api.context.dev/v1/search or POST https://api.context.dev/v1/web/scrape with no Authorization header, or add the MCP server at https://mcp.context.dev/mcp, where web-search and web-scrape work before sign-in.",
-   "+Web search and Web Scrape work without an API key: send POST https://api.context.dev/v1/search or POST https://api.context.dev/v1/web/scrape with no Authorization header, or add the MCP server at https://mcp.context.dev/mcp, where search and scrape work before sign-in.",
-   "@@ -302 +302 @@",
-   "-Your agent can start before signing up: Web search and Web Scrape work without an API key, and so do the web-search and web-scrape tools in the hosted MCP server. When it needs a key, it can register and get API credentials with our agent authentication guide (auth.md). You will still need to sign in or verify your email. Share the link with your agent:",
-   "+Your agent can start before signing up: Web search and Web Scrape work without an API key, and so do the search and scrape tools in the hosted MCP server. When it needs a key, it can register and get API credentials with our agent authentication guide (auth.md). You will still need to sign in or verify your email. Share the link with your agent:",
-   "@@ -321 +321 @@",
-   "-You get 5,000 credits once per workspace when you set up PAYG. There\u2019s no setup charge or monthly fee. Keep a card on file to receive 1,000 free credits each month. Removing it stops refreshes and auto top-ups. You keep unused prepaid credits.",
-   "+You get 5,000 credits once per workspace when you set up PAYG. There\u2019s no setup charge or monthly fee. You get 1,000 free credits each month and keep unused prepaid credits. PAYG requires a valid card on file. You can replace your card or turn off auto top-up in Billing."
-  ]
+  "text_diff": []
  }
 }
