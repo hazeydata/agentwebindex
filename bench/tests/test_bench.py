@@ -4508,6 +4508,7 @@ class R41PreRun(unittest.TestCase):
         self.assertEqual(runner.provider_problems([self.BD], c, {}, mock=True), [])
 
     # ---- collector: non-zero exit + over_cap_projected.json, 0 network ----
+    def _fc_runs(root): p = root / "bench" / "config.yaml"; c = load_yaml(p); c.get("not_run", {}).pop("firecrawl", None); p.write_text(json.dumps(c))   # calendar-independent: firecrawl not_run dates would skip it
     def _main(self, argv, env_extra=None, prep=None, run_patch=None, fc_meter=None, net=None):
         import shutil
         root = self.tmp / "site"
@@ -4741,14 +4742,14 @@ class R41PreRun(unittest.TestCase):
         self.assertIsNone(ok["reason"]); self.assertEqual(ok["floor_reached"] | {}, {"reached": False, "balance_credits": "100000", "floor_credits": "10000", "planned_units": ok["planned_units"], "where": "pre-run"})
     def test_main_floor_reached_log_line_and_job_summary(self):   # the owner hears it: a job-log line and a job-summary field
         summ = self.tmp / "step_summary.md"
-        rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key", "GITHUB_STEP_SUMMARY": str(summ)}, fc_meter=9000)
+        rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key", "GITHUB_STEP_SUMMARY": str(summ)}, fc_meter=9000, prep=R41PreRun._fc_runs)
         self.assertEqual((rc, urls), (0, [])); self.assertEqual([(x["provider"], x["status"]) for x in art["skipped_cap"]], [("firecrawl", "skipped_floor")])   # R45.3
         rows = [json.loads(l) for f in (self.tmp / "site" / "bench" / "runs").glob(f"*/{runner.SKIPPED_CAP_FILE}") for l in f.read_text().splitlines()]
         self.assertEqual([(r["status"], r["provider"]) for r in rows], [("skipped_floor", "firecrawl")]); self.assertTrue(rows[0]["run_id"])
         self.assertTrue(any(l.startswith("firecrawl_floor_reached: shared balance 9000 credits, floor 10000 credits") for l in err), err)
         self.assertIn("- firecrawl_floor_reached: true (shared balance 9000 credits, floor 10000 credits, pre-run)", summ.read_text())
         shutil.rmtree(self.tmp / "site"); summ.unlink()
-        rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key", "GITHUB_STEP_SUMMARY": str(summ)})
+        rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key", "GITHUB_STEP_SUMMARY": str(summ)}, prep=R41PreRun._fc_runs)
         self.assertEqual((rc, urls), (0, [])); self.assertIn("- firecrawl_floor_reached: unknown (shared balance unreadable; firecrawl skipped, fail closed)", summ.read_text())
         self.assertEqual([(x["provider"], x["status"]) for x in art["skipped_cap"]], [("firecrawl", "skipped_balance_unknown")])   # R45.3: not a call
         rows = [json.loads(l) for f in (self.tmp / "site" / "bench" / "runs").glob(f"*/{runner.SKIPPED_CAP_FILE}") for l in f.read_text().splitlines()]
@@ -4814,7 +4815,7 @@ class R41PreRun(unittest.TestCase):
             with contextlib.ExitStack() as st:
                 for obj, name in guards:
                     if hasattr(obj, name): st.enter_context(mock.patch.object(obj, name, block(f"{getattr(obj, '__name__', obj)}.{name}")))
-                rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key"}, fc_meter="real", net=net)
+                rc, urls, art, err = self._main(["--mode", "smoke", "--only-providers", "firecrawl"], {"FIRECRAWL_API_KEY": "mock-not-a-key"}, fc_meter="real", net=net, prep=R41PreRun._fc_runs)
             rows = [json.loads(l) for f in (self.tmp / "site" / "bench" / "runs").glob(f"*/{runner.SKIPPED_CAP_FILE}") for l in f.read_text().splitlines()]
             self.assertEqual(esc, [], label)   # no patched function (guards above) was called; routes not patched are not checked
             self.assertEqual(rc, 0, label); self.assertEqual([r["status"] for r in rows], want, label)
@@ -5471,7 +5472,7 @@ class FirecrawlV2(unittest.TestCase):   # Firecrawl v1 returns HTTP 410 from 202
 
 class LatestHasEveryRunProvider(unittest.TestCase):
     """AWI-W47-BASE-RUN-001 (W46 leftover 5): a provider with a run log under bench/runs (and not excluded/held) always has a row in latest.json."""
-    STAGED = SITE / "data/benchmarks/staged/latest-2026-51.json"
+    STAGED = SITE / "data/benchmarks/staged/latest-2026-52.json"
     def _real(self):   # the same pricing, sets, tos and config tables.main uses
         return (tables.load_pricing(BENCH / "pricing.yaml"), BENCH / "sets", load_yaml(BENCH / "tos_matrix.yaml")["providers"], load_yaml(BENCH / "config.yaml"))
     def _native(self, doc):
@@ -5485,6 +5486,8 @@ class LatestHasEveryRunProvider(unittest.TestCase):
         pricing, _, tos, cfg = self._real(); doc = json.loads(self.STAGED.read_text())
         self.assertEqual(tables.missing_from_latest(doc, BENCH / "runs", pricing, tos, cfg), []); self._native(doc)
         self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-14", "status": "not_run", "reason": "not run W51 (plan cancelled Dec 14)"}, doc["not_run"])
+        self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-21", "status": "not_run", "reason": "not run W52 (plan cancelled Dec 14)"}, doc["not_run"])
+        self.assertEqual([r for kind in doc["tables"] for r in doc["tables"][kind] if r.get("provider") == "firecrawl" and r.get("run_date") == "2026-12-21"], [])
     def test_planted_missing_firecrawl_is_reported(self):   # the guard really fails when a run provider's rows are gone
         pricing, _, tos, cfg = self._real(); doc = json.loads(self.STAGED.read_text())
         for kind in doc["tables"]: doc["tables"][kind] = [r for r in doc["tables"][kind] if r["provider"] != "firecrawl"]

@@ -1,0 +1,11 @@
+{
+ "provider": "firecrawl",
+ "category": "search",
+ "run_date": "2026-12-21",
+ "set": "news_2026-52",
+ "status": "not_run",
+ "reason": "not run W52 (plan cancelled Dec 14)",
+ "calls": 0,
+ "why": "Fred said \"We don't need firecrawl anymore\" (relayed by chief, Dec 14); no call of any kind was made (no search, no meter read). Source of the label: bench/config.yaml not_run.",
+ "ticket": "AWI-W52-BASE-RUN-001"
+}
