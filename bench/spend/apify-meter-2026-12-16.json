@@ -1,0 +1,24 @@
+{
+ "provider": "apify",
+ "runs": [
+  {
+   "ledger_usd": 0.1091,
+   "meter_minus_ledger_usd": -0.0283,
+   "meter_usd": 0.0808,
+   "run_date": "2026-12-21",
+   "run_ledger_usd": 0.1091,
+   "run_meter_minus_ledger_usd": -0.0287,
+   "run_meter_usd": 0.0804
+  },
+  {
+   "ledger_usd": 0.1401,
+   "meter_minus_ledger_usd": -0.0412,
+   "meter_usd": 0.0989,
+   "run_date": "2026-12-21",
+   "run_ledger_usd": 0.031,
+   "run_meter_minus_ledger_usd": -0.0129,
+   "run_meter_usd": 0.0181
+  }
+ ],
+ "window": "2026-12-16"
+}

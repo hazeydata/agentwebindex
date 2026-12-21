@@ -1,0 +1,20 @@
+{
+ "run_date": "2026-12-21",
+ "mock": false,
+ "offset_h": 0,
+ "providers": [
+  {
+   "provider": "brightdata",
+   "category": "scrape",
+   "status": "stale_error",
+   "calls": 120,
+   "data_calls": 116,
+   "reason": "incomplete set: scrape_urls 146/150; not published",
+   "quota_used": 351,
+   "quota": 5000,
+   "run_spend_units": 116,
+   "cumulative_spend_units": 351
+  }
+ ],
+ "floor_reached": {}
+}
