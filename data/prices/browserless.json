@@ -2,7 +2,7 @@
  "provider": "browserless",
  "name": "Browserless",
  "url": "https://www.browserless.io/pricing",
- "fetched_at": "2026-12-20T09:17:42+00:00",
+ "fetched_at": "2026-12-21T09:22:06+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "fad692c72a103af3b8f86e619ce12f1f3bfb0898af9eae0d98860531e5afa372",
@@ -32,7 +32,7 @@
   "$500"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-19T09:18:08+00:00",
+  "previous_fetched_at": "2026-12-20T09:17:42+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],
