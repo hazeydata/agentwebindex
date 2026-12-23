@@ -2,11 +2,11 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-22T09:19:16+00:00",
+ "fetched_at": "2026-12-23T09:18:46+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "91140ce281610e2a6d3eff626b0993554482987da961fb113fdaec588e9a6afc",
- "text_lines": 407,
+ "text_sha256": "295776fd3630ba89f8365ad268b717687095414c6df02d3fce9c7dd26f4e8149",
+ "text_lines": 408,
  "prices_found": [
   "$0",
   "$0 / month",
@@ -24,10 +24,15 @@
   "$90,"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-21T09:22:06+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-22T09:19:16+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -4,0 +5 @@",
+   "+Introducing Swarms"
+  ]
  }
 }

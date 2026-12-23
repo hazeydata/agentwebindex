@@ -2,10 +2,10 @@
  "provider": "apify",
  "name": "Apify",
  "url": "https://apify.com/pricing",
- "fetched_at": "2026-12-22T09:19:16+00:00",
+ "fetched_at": "2026-12-23T09:18:46+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "e47d5cb32ed7836bf7cf2717c907b1a9d3f3ce8c5534e4090504cc3867dc5144",
+ "text_sha256": "c7eeffead87e14be04a18b8d0e212c08ef2ede12b02a286e7eb69947bd7f1aa1",
  "text_lines": 596,
  "prices_found": [
   "$0",
@@ -71,7 +71,7 @@
   "$999 / month"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-21T09:22:06+00:00",
+  "previous_fetched_at": "2026-12-22T09:19:16+00:00",
   "changed": true,
   "prices_added": [],
   "prices_removed": [],
@@ -79,8 +79,8 @@
    "--- ",
    "+++ ",
    "@@ -28 +28 @@",
-   "-Browse 168,281 Actors",
-   "+Browse 168,387 Actors"
+   "-Browse 168,387 Actors",
+   "+Browse 157,963 Actors"
   ]
  }
 }
