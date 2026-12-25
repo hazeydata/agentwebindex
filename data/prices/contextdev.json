@@ -2,7 +2,7 @@
  "provider": "contextdev",
  "name": "Context.dev",
  "url": "https://www.context.dev/pricing",
- "fetched_at": "2026-12-24T09:18:08+00:00",
+ "fetched_at": "2026-12-25T09:18:53+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "28b98a07264ee81327257ac408dda6a3a3d8a586b1c4e4e81e6f8ba6ff1f4655",
@@ -23,30 +23,10 @@
   "$90,"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-23T09:18:46+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-24T09:18:08+00:00",
+  "changed": false,
   "prices_added": [],
-  "prices_removed": [
-   "$0 / month"
-  ],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -53 +53 @@",
-   "-Start with 1,000 free credits per month, no credit card required.",
-   "+Start with 1,000 free credits, no credit card required.",
-   "@@ -57,2 +56,0 @@",
-   "-/",
-   "-month",
-   "@@ -61 +59 @@",
-   "-credits per month",
-   "+one-time credits",
-   "@@ -318 +316 @@",
-   "-Yes. The free tier includes 1,000 API credits per month, enough for 1,000 standard scrapes, plus 10K one-time Logo Link requests, with no credit card required.",
-   "+Yes. The free tier includes 1,000 one-time API credits, enough for 1,000 standard scrapes, plus 10K one-time Logo Link requests, with no credit card required.",
-   "@@ -324 +322 @@",
-   "-Start with 1,000 free credits a month or pay as you go at $2 per 1,000 credits. For regular usage, Starter includes 20,000 credits for $30 a month, Pro 100,000 for $90, Growth 500,000 for $350 and Scale 1 million for $650. Growth and Scale include a dedicated Slack channel. Scale is the only self-serve plan with single sign-on (SSO) and zero data retention (ZDR).",
-   "+Start with 1,000 free credits or pay as you go at $2 per 1,000 credits. For regular usage, Starter includes 20,000 credits for $30 a month, Pro 100,000 for $90, Growth 500,000 for $350 and Scale 1 million for $650. Growth and Scale include a dedicated Slack channel. Scale is the only self-serve plan with single sign-on (SSO) and zero data retention (ZDR)."
-  ]
+  "prices_removed": [],
+  "text_diff": []
  }
 }

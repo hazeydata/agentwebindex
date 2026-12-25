@@ -2,7 +2,7 @@
  "provider": "tavily",
  "name": "Tavily",
  "url": "https://www.tavily.com/pricing",
- "fetched_at": "2026-12-24T09:18:08+00:00",
+ "fetched_at": "2026-12-25T09:18:53+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "5fa62f3ea0ebfc5900dacb706e7484fdacd230a186d90e80a9ecb7e2d9665aa5",
@@ -13,7 +13,7 @@
   "$30"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-23T09:18:46+00:00",
+  "previous_fetched_at": "2026-12-24T09:18:08+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],
