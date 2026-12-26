@@ -2,7 +2,7 @@
  "provider": "steel",
  "name": "Steel",
  "url": "https://steel.dev/pricing",
- "fetched_at": "2026-12-25T09:18:53+00:00",
+ "fetched_at": "2026-12-26T09:18:03+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "ba66600f96ef9e680ee47a837ebec9b4603000b37d044faba50c683310c431af",
@@ -24,36 +24,10 @@
   "$6/GB"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-24T09:18:08+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-25T09:18:53+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -9 +9 @@",
-   "-File uploads and downloads",
-   "+Proxies and Stealth Browser",
-   "@@ -13 +12,0 @@",
-   "-Proxies and stealth",
-   "@@ -36 +35 @@",
-   "-8.1K",
-   "+8.2K",
-   "@@ -49,0 +49,4 @@",
-   "+Web scraping",
-   "+CAPTCHA solving",
-   "+Form filling",
-   "+Proxies and Stealth Browser",
-   "@@ -88 +91 @@",
-   "-Sessions up to 15 minutes",
-   "+Sessions up to 1 hour",
-   "@@ -100 +103 @@",
-   "-Sessions up to 1 hour",
-   "+Sessions up to 6 hours",
-   "@@ -168 +170,0 @@",
-   "-15 minutes",
-   "@@ -169,0 +172 @@",
-   "+6 hours"
-  ]
+  "text_diff": []
  }
 }

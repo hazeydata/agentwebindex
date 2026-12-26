@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T09:18:53+00:00",
+ "generated_at": "2026-12-26T09:18:03+00:00",
  "providers": [
   {
    "provider": "exa",
@@ -71,7 +71,7 @@
    "http": 200,
    "n_prices": 16,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "apify",
@@ -111,7 +111,7 @@
    "http": 200,
    "n_prices": 14,
    "error": null,
-   "changed": true
+   "changed": false
   },
   {
    "provider": "browserless",
@@ -127,7 +127,7 @@
    "http": 200,
    "n_prices": 13,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "tinyfish",

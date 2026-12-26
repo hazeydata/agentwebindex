@@ -2,7 +2,7 @@
  "provider": "brightdata",
  "name": "Bright Data Web Unlocker",
  "url": "https://brightdata.com/pricing/web-unlocker",
- "fetched_at": "2026-12-25T09:18:53+00:00",
+ "fetched_at": "2026-12-26T09:18:03+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "aec2849851cf5818c1af21928cdf79e9b233fec7a1b6ec844da5633dc8e43797",
@@ -26,19 +26,10 @@
   "$500"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-24T09:18:08+00:00",
-  "changed": true,
+  "previous_fetched_at": "2026-12-25T09:18:53+00:00",
+  "changed": false,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": [
-   "--- ",
-   "+++ ",
-   "@@ -3,0 +4,5 @@",
-   "+New free tier pricing for businesses. Get",
-   "+5K credits",
-   "+a month for free",
-   "+on any proxy type.",
-   "+Start free"
-  ]
+  "text_diff": []
  }
 }
