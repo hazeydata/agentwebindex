@@ -1,0 +1,17 @@
+{
+ "method": "a",
+ "news_file": "news_2026-53.jsonl",
+ "news_sha": "c9291ec8f0d503a4f6215f9e6e56af66eb54da8207d3fa717b75f22cb77ae796",
+ "rows": [
+  {
+   "attempts": 1,
+   "domain_changed": false,
+   "final_url": "https://www.npr.org/2026/12/26/nx-s1-6088789-e1/a-temporary-secretary-general-to-lead-the-u-n-at-the-start-of-2027",
+   "http_status": null,
+   "id": "news-2026-W53-002",
+   "reason": "timeout",
+   "url": "https://www.npr.org/2026/12/26/nx-s1-6088789-e1/a-temporary-secretary-general-to-lead-the-u-n-at-the-start-of-2027"
+  }
+ ],
+ "set": "newsfetch_2026-53"
+}
