@@ -2,7 +2,7 @@
  "provider": "steel",
  "name": "Steel",
  "url": "https://steel.dev/pricing",
- "fetched_at": "2026-12-27T09:18:00+00:00",
+ "fetched_at": "2026-12-28T09:22:29+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "ba66600f96ef9e680ee47a837ebec9b4603000b37d044faba50c683310c431af",
@@ -24,7 +24,7 @@
   "$6/GB"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-26T09:18:03+00:00",
+  "previous_fetched_at": "2026-12-27T09:18:00+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],

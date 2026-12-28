@@ -2,21 +2,26 @@
  "provider": "tavily",
  "name": "Tavily",
  "url": "https://www.tavily.com/pricing",
- "fetched_at": "2026-12-27T09:18:00+00:00",
+ "fetched_at": "2026-12-28T09:22:29+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "5fa62f3ea0ebfc5900dacb706e7484fdacd230a186d90e80a9ecb7e2d9665aa5",
- "text_lines": 196,
+ "text_sha256": "76e3f5de1906e40ce29cafb2f7f1f3eff33355f91d8b8586e4fe895624ddd51b",
+ "text_lines": 197,
  "prices_found": [
   "$ 0",
   "$0.008 / credit",
   "$30"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-26T09:18:03+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-27T09:18:00+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -161,0 +162 @@",
+   "+Status"
+  ]
  }
 }
