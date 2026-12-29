@@ -4583,7 +4583,7 @@ class R41PreRun(unittest.TestCase):
         self.assertNotIn("apify", [p["id"] for p in kw["providers"]]); self.assertIn("exa", [p["id"] for p in kw["providers"]])
         self.assertNotIn("apify", [x["provider"] for x in self._project(kw)["providers"]])
     def test_full_apify_projects_at_most_90_cents(self):   # R44.2: one weekly full <= $0.90, four <= $4.00 (from an empty month)
-        kw = self._captured(["--mode", "full", "--only-providers", "apify"])
+        kw = self._news50(self._captured(["--mode", "full", "--only-providers", "apify"]))
         self.assertEqual(kw["limits"]["apify"], {"search": 9})
         ap = [x for x in self._project(kw)["providers"] if x["provider"] == "apify"][0]
         self.assertIsNone(ap["reason"]); per = float(ap["projected_usd"])
@@ -4598,7 +4598,7 @@ class R41PreRun(unittest.TestCase):
             kw = self._captured(["--reprobe-offset", off]); shutil.rmtree(self.tmp / "site")
             self.assertNotIn("apify", [p["id"] for p in kw["providers"]], off); self.assertIn("exa", [p["id"] for p in kw["providers"]]); self.assertIsNone(kw["limits"])
     def test_four_apify_fulls_fit_fifth_falls_back(self):   # owner call 2 + R44.3 (Bob's fifth-week fallback): 4 worst-case fulls fit; a 5th that does not fit is dropped
-        kw = self._captured(["--mode", "full", "--only-providers", "apify"])
+        kw = self._news50(self._captured(["--mode", "full", "--only-providers", "apify"]))
         ap = lambda used: [x for x in self._project(kw, used={"apify_usd_cents": used})["providers"] if x["provider"] == "apify"][0]
         per = float(ap(0)["projected_usd"]); worst = 9 * 2 * 4.08 + (20 + 50) * 0.155
         self.assertLessEqual(4 * max(per * 100, worst), 400)   # four fulls, nothing spent on re-probes or smoke
@@ -5472,7 +5472,7 @@ class FirecrawlV2(unittest.TestCase):   # Firecrawl v1 returns HTTP 410 from 202
 
 class LatestHasEveryRunProvider(unittest.TestCase):
     """AWI-W47-BASE-RUN-001 (W46 leftover 5): a provider with a run log under bench/runs (and not excluded/held) always has a row in latest.json."""
-    STAGED = SITE / "data/benchmarks/staged/latest-2026-52.json"
+    STAGED = SITE / "data/benchmarks/staged/latest-2026-53.json"
     def _real(self):   # the same pricing, sets, tos and config tables.main uses
         return (tables.load_pricing(BENCH / "pricing.yaml"), BENCH / "sets", load_yaml(BENCH / "tos_matrix.yaml")["providers"], load_yaml(BENCH / "config.yaml"))
     def _native(self, doc):
@@ -5488,6 +5488,12 @@ class LatestHasEveryRunProvider(unittest.TestCase):
         self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-14", "status": "not_run", "reason": "not run W51 (plan cancelled Dec 14)"}, doc["not_run"])
         self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-21", "status": "not_run", "reason": "not run W52 (plan cancelled Dec 14)"}, doc["not_run"])
         self.assertEqual([r for kind in doc["tables"] for r in doc["tables"][kind] if r.get("provider") == "firecrawl" and r.get("run_date") == "2026-12-21"], [])
+        self.assertIn({"provider": "firecrawl", "category": "search", "run_date": "2026-12-29", "status": "not_run", "reason": "not run W53 (plan cancelled Dec 14)"}, doc["not_run"])
+        self.assertEqual([r for kind in doc["tables"] for r in doc["tables"][kind] if r.get("provider") == "firecrawl" and r.get("run_date") == "2026-12-29"], [])
+    def test_staged_w53_rows_are_flagged_short_week(self):
+        doc = json.loads(self.STAGED.read_text()); rows = [r for kind in doc["tables"] for r in doc["tables"][kind] if r.get("set") == "news_2026-53"]
+        self.assertEqual(sorted(r["provider"] for r in rows), ["apify", "exa", "tavily", "tinyfish"])
+        for r in rows: self.assertEqual(r["flags"], ["short week (n=5)", "below minimum (n=5)"], r["provider"])
     def test_planted_missing_firecrawl_is_reported(self):   # the guard really fails when a run provider's rows are gone
         pricing, _, tos, cfg = self._real(); doc = json.loads(self.STAGED.read_text())
         for kind in doc["tables"]: doc["tables"][kind] = [r for r in doc["tables"][kind] if r["provider"] != "firecrawl"]
@@ -5524,3 +5530,14 @@ class NotRunConfig(unittest.TestCase):
         doc = {"tables": {"search": [{"provider": "alpha"}], "scrape": [], "browser": []}}
         self.assertEqual(tables.missing_from_latest(doc, runs), ["beta"])
         self.assertEqual(tables.missing_from_latest(doc | {"not_run": [{"provider": "beta", "category": "search"}]}, runs), [])
+
+
+class IsoWeek53(unittest.TestCase):
+    def test_week_53_names(self):
+        from awibench import newsfetch
+        f = BENCH_SETS / "news_2026-53.jsonl"
+        self.assertEqual(newsfetch.week_id(f), "2026-53"); self.assertTrue(newsfetch.verifies_on_page("2026-53")); self.assertEqual(newsfetch.set_name_for(f), "newsfetch_2026-53")
+    def test_latest_news_week_for_run(self):
+        from awibench import newsfetch
+        names = ["news_2026-52", "news_2026-53", "news_2027-01"]
+        self.assertEqual(newsfetch.news_weeks_for_run(names[:2], None), ["news_2026-53"]); self.assertEqual(newsfetch.news_weeks_for_run(names, None), ["news_2027-01"])

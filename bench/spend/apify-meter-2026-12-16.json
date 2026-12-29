@@ -18,6 +18,24 @@
    "run_ledger_usd": 0.031,
    "run_meter_minus_ledger_usd": -0.0129,
    "run_meter_usd": 0.0181
+  },
+  {
+   "ledger_usd": 0.2189,
+   "meter_minus_ledger_usd": -0.0702,
+   "meter_usd": 0.1487,
+   "run_date": "2026-12-29",
+   "run_ledger_usd": 0.0788,
+   "run_meter_minus_ledger_usd": -0.0329,
+   "run_meter_usd": 0.0459
+  },
+  {
+   "ledger_usd": 0.2251,
+   "meter_minus_ledger_usd": -0.0524,
+   "meter_usd": 0.1727,
+   "run_date": "2026-12-29",
+   "run_ledger_usd": 0.0062,
+   "run_meter_minus_ledger_usd": 0.0178,
+   "run_meter_usd": 0.024
   }
  ],
  "window": "2026-12-16"
