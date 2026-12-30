@@ -2,7 +2,7 @@
  "provider": "jina",
  "name": "Jina Reader",
  "url": "https://jina.ai/reader/",
- "fetched_at": "2026-12-29T09:19:29+00:00",
+ "fetched_at": "2026-12-30T09:18:39+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "2099216e5e82b2f43c4cfb45d893fe90175d04ad93add045db7ecb84bbb73e3e",
@@ -10,7 +10,7 @@
  "prices_found": [],
  "note": "Page fetched but no $ amounts visible in static HTML (likely JS-rendered).",
  "diff": {
-  "previous_fetched_at": "2026-12-28T09:22:29+00:00",
+  "previous_fetched_at": "2026-12-29T09:19:29+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],
