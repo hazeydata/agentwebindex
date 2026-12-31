@@ -1710,6 +1710,82 @@ class BrightDataBudget(unittest.TestCase):
         self.assertIn("brightdata", B.ADAPTERS)
 
 
+class BrightDataClientTimeout(unittest.TestCase):
+    """AWI-BRIGHTDATA-STALE-001: CEO ruling 2026-12-31. Mocks only, no network."""
+    PROV = [{"id": "brightdata", "categories": ["scrape"], "key_env": "BRIGHTDATA_API_KEY"}]
+    PRICING = {"brightdata": {"scrape": {"model": "per_request", "free_tier": {"units_per_month": 5000, "needs_card": False, "pool": "brightdata"}}}}
+    NOW = dt.datetime(2026, 12, 31, 12, tzinfo=dt.timezone.utc)
+
+    def setUp(self):
+        self.tmp = mktmp(self); (self.tmp / "spend").mkdir()
+        (self.tmp / "spend" / "brightdata-2026-12.json").write_text(json.dumps({"provider": "brightdata", "month": "2026-12", "usd_per_1k": 1.5, "requests": 100, "est_usd": 0.15}))
+
+    def _rows(self, n): return [{"id": f"b{i}", "url": f"https://b{i}.example/", "class": "static", "marker": {"type": "text_contains", "value": "hello world"}, "min_chars": 5} for i in range(n)]
+
+    def _run(self, n, errors, pid="brightdata", sets=None, cfg=None):
+        def fn(key, item):
+            e = errors.get(int(item["id"][1:]))
+            if e is not None: raise e() if callable(e) else e
+            return {"http_status": 200, "billed_units": 1, "text": "hello world page"}
+        prov = [{"id": pid, "categories": ["scrape"], "key_env": "BRIGHTDATA_API_KEY"}]
+        pricing = {pid: self.PRICING["brightdata"]}
+        with mock.patch.object(runner.time, "sleep", lambda s: None):
+            s = runner.run(preflight=False, providers=prov, sets=sets or {"scrape_urls": {"rows": self._rows(n), "sha": "x"}}, pricing=pricing, tos={},
+                           adapters={pid: {"scrape": fn}}, cfg=cfg if cfg is not None else ({"spend_budget": CFG["spend_budget"], "challenge_signatures": []} if pid == "brightdata" else {"challenge_signatures": []}),
+                           runs_dir=self.tmp / "runs", ledger_path=self.tmp / "q.json", run_date="2026-12-31",
+                           env={"BRIGHTDATA_API_KEY": "d"}, mock=True, now_fn=lambda: self.NOW, spend_dir=self.tmp / "spend")
+        f = self.tmp / "runs" / "2026-12-31" / pid / "scrape_urls.jsonl"
+        return s["providers"][0], (read_jsonl(f) if f.exists() else [])
+
+    def _spend_requests(self): return json.loads((self.tmp / "spend" / "brightdata-2026-12.json").read_text())["requests"]
+
+    TIMEOUTS = [lambda: TimeoutError("The read operation timed out"),
+                lambda: __import__("urllib.error").error.URLError(__import__("socket").timeout("timed out"))]
+
+    def test_one_timeout_in_150_is_a_reached_fail_billed_zero_and_run_is_ran(self):
+        for mk in self.TIMEOUTS:
+            self.setUp()
+            p, L = self._run(150, {99: mk})
+            t = [l for l in L if l["item_id"] == "b99"][0]
+            self.assertEqual((t["status"], t["pass"], t["timeout"], t["billed_units"]), ("fail", False, True, 0), mk())
+            self.assertTrue(tables.is_timeout(t), mk())
+            self.assertEqual(sum(l["status"] in runner.REACHED for l in L), 150, mk())
+            self.assertEqual((p["status"], p["calls"]), ("ran", 150), mk())
+            self.assertFalse(any("run_status" in l for l in L), mk())
+            self.assertIn(("brightdata", "scrape_urls"), tables.collect(self.tmp / "runs"), mk())
+            self.assertEqual(self._spend_requests(), 100 + 149, mk())
+            row = tables.build(self.tmp / "runs", self.PRICING)["tables"]["scrape"][0]
+            self.assertEqual((row["timed_out"]["v"], row["attempted"]["v"]), (1, 150), mk())
+
+    def test_dns_or_connection_error_still_unreached_and_stale(self):
+        import socket, urllib.error
+        for mk in (lambda: urllib.error.URLError(socket.gaierror(-2, "Name or service not known")), lambda: ConnectionRefusedError(111, "Connection refused")):
+            self.setUp()
+            p, L = self._run(150, {99: mk})
+            t = [l for l in L if l["item_id"] == "b99"][0]
+            self.assertEqual((t["status"], t["billed_units"]), ("unbilled_no_response", 0), mk())
+            self.assertEqual(p["status"], "stale_error", mk()); self.assertIn("incomplete set: scrape_urls 149/150", p["reason"])
+            self.assertNotIn(("brightdata", "scrape_urls"), tables.collect(self.tmp / "runs"), mk())
+
+    def test_every_call_timed_out_is_stale_and_lines_are_kept(self):
+        p, L = self._run(3, {0: self.TIMEOUTS[0], 1: self.TIMEOUTS[0], 2: self.TIMEOUTS[0]})
+        self.assertEqual(p["status"], "stale_error"); self.assertIn("every call errored", p["reason"])
+        self.assertEqual([(l["status"], l["billed_units"], l["run_status"]) for l in L], [("fail", 0, "stale_error")] * 3)
+        self.assertEqual(self._spend_requests(), 100)
+        self.assertNotIn(("brightdata", "scrape_urls"), tables.collect(self.tmp / "runs"))
+
+    def test_timeout_does_not_reset_429_streak(self):
+        e429 = RuntimeError("HTTP 429: slow")
+        p, L = self._run(5, {0: e429, 1: e429, 2: self.TIMEOUTS[0], 3: e429}, cfg={"spend_budget": CFG["spend_budget"], "challenge_signatures": [], "stop_on_http": CFG["stop_on_http"]})
+        self.assertEqual(p["status"], "stopped_rate_limited"); self.assertEqual([l["item_id"] for l in L], ["b0", "b1", "b2", "b3"])
+
+    def test_other_non_metered_provider_timeout_unchanged(self):
+        p, L = self._run(8, {3: self.TIMEOUTS[0]}, pid="scrapfly")
+        t = [l for l in L if l["item_id"] == "b3"][0]
+        self.assertEqual((t["status"], t["billed_units"]), ("unbilled_no_response", 0))
+        self.assertEqual(p["status"], "stale_error")
+
+
 class ChallengeInterstitial(unittest.TestCase):
     PAGE = (Path(__file__).parent / "fixtures" / "challenge" / "nature_client_challenge.html").read_text()
     ROW = {"id": "sc-x", "url": "https://www.nature.com/articles/nature14539", "marker": {"type": "text_contains", "value": "Deep learning"}, "min_chars": 10}
