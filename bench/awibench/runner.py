@@ -17,10 +17,12 @@ run is stale_<reason>, reason one of STALE_REASONS:
   error      - anything else: every call errored, or fewer items reached than the set holds
 A stale provider is not published: tables.collect never uses an incomplete log, and collectors/benchmark.py keeps the previous
 latest.json row (or omits the provider entirely when it has none). Billed spend is always logged (no rollback).
-The run log of a stale run is still written; only a provider with no data call and nothing billed writes no lines.
+The run log of a stale run is still written; only a provider with no data call, nothing billed and no timed-out call writes no lines.
 With no data from any provider and no ledger change, the ledger and run summary are not written.
 Line statuses: pass, fail, skipped_tos, auth_error (the 401/403 that stopped a provider; not scored),
-unbilled_no_response (no HTTP status line arrived; 0 units, not scored; CEO billing ruling 2026-10-19, status-line rule),
+unbilled_no_response (no HTTP status line arrived; 0 units, not scored; CEO billing ruling 2026-10-19, status-line rule).
+Exception (CEO ruling 2026-12-31, Bright Data only, future runs only): a Bright Data scrape_urls per-request client timeout
+is a reached fail with timeout true, still billed 0 units.
 quota_stop (contextdev HTTP 402/401 USAGE_EXCEEDED; 0 units, not scored, stops the provider as stale_quota).
 Quota ledger (units in the provider's billing unit; browser = billed minutes) lives at
 data/spend/YYYY-MM-quota.json for live runs; mock runs must use a dir outside PUBLISHED_DIRS.
@@ -746,10 +748,10 @@ def run(*, providers, sets, pricing, tos, adapters, cfg, runs_dir, ledger_path, 
                             if cg: cg.release()
                             status = {"status": "rate_limited", "calls": status["calls"], "data_calls": status["data_calls"], "reason": f"client-side limit of {fg['rate_limit']['max_per_hour']} calls per rolling hour reached before {item['id']}; not published"}; halt = True; break
                         t0 = clock()
-                        net = False; tmo = False
+                        net = False; tmo = False; bd_timeout = False
                         try: out = guard.guarded_call(sem, fn, key, item) if sem else fn(key, item)
                         except Exception as e:
-                            out = {"error": f"{type(e).__name__}: {_http_code(e)}{e}"}; tmo = bool(mb) and is_timeout_error(e); net = is_network_error(e) and not tmo   # metered (Apify) timeouts: a fail (AC4)
+                            out = {"error": f"{type(e).__name__}: {_http_code(e)}{e}"}; tmo = bool(mb) and is_timeout_error(e); net = is_network_error(e) and not tmo; bd_timeout = net and pid == "brightdata" and set_name == "scrape_urls" and is_timeout_error(e)   # metered (Apify) timeouts: a fail (AC4)
                         if fg and key and "error" in out: out["error"] = out["error"].replace(key, "***")   # adapters scrub too; belt and braces
                         lat = (clock() - t0) * 1000
                         qstop = retry = False
@@ -800,6 +802,7 @@ def run(*, providers, sets, pricing, tos, adapters, cfg, runs_dir, ledger_path, 
                         elif kind == "search": rec["results"] = [{k: r.get(k) for k in ("url", "title", "snippet", "published_at")} for r in out.get("results", [])[:10]]
                         if auth: rec |= {"status": "auth_error", "pass": None}   # recorded, never scored or counted as attempted
                         elif qstop: rec |= {"status": "quota_stop", "pass": None}   # 402/401 USAGE_EXCEEDED: logged, not scored
+                        elif net and bd_timeout: rec |= {"status": "fail", "pass": False, "timeout": True}
                         elif net: rec |= {"status": "unbilled_no_response", "pass": None}
                         if pstop: rec |= {"status": "paid_usage_stop", "pass": None}
                         elif rstop: rec |= {"status": "rate_limited", "pass": None}
@@ -822,7 +825,7 @@ def run(*, providers, sets, pricing, tos, adapters, cfg, runs_dir, ledger_path, 
                         if soh.get("402") and (re.match(r"\S+: HTTP 402\b", err) or PAID_BODY.search(err)):   # out of credit / plan limit: stop now
                             status = stale(soh["402"], status, f"HTTP 402 on {item['id']} ({set_name})" if "HTTP 402" in err else f"payment/usage-limit error on {item['id']} ({set_name}): {PAID_BODY.search(err).group(1)}")
                             halt = True; break
-                        if not tmo: run429 = run429 + 1 if is_rate_limited(rec) else 0   # AC6: a timeout neither resets nor advances the streak
+                        if not (tmo or bd_timeout): run429 = run429 + 1 if is_rate_limited(rec) else 0   # AC6: a timeout neither resets nor advances the streak
                         if soh.get("429_consecutive") and run429 >= soh["429_consecutive"]:   # 429 storm: stop now
                             status = stale("rate_limited", status, f"{run429} consecutive HTTP 429 answers, last on {item['id']} ({set_name})")
                             halt = True; break
