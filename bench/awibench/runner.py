@@ -788,7 +788,7 @@ def run(*, providers, sets, pricing, tos, adapters, cfg, runs_dir, ledger_path, 
                         if kind == "browser": rec["dom_text_excerpt"] = dom_text_excerpt(out.get("dom_text"), (item.get("pass") or {}).get("value"))
                         rec["cost_estimate_units"] = est; rec["cumulative_spend"] = ledger.used(pool)   # AC8: units this month after this call
                         if mb: rec["cumulative_usd"] = round(ledger.used(pool) * mb["ledger_unit_usd"], 6)
-                        if tmo: rec["timeout"] = True   # AC4: a fail, scored; reason carries "TimeoutError"
+                        if tmo: rec["timeout"] = True
                         cum_usd = max(g + units * mb["ledger_unit_usd"], ledger.used(pool) * mb["ledger_unit_usd"]) if mb else None   # pre-call max(meter, ledger) + this bill
                         if mb and (units > est or cum_usd > mb["stop_usd"]):   # billed more than the guard assumed, or past the stop
                             ov = {"provider": pid, "item_id": item["id"], "set": set_name, "ts": line["ts"], "billed_units": units, "estimate_units": est,
