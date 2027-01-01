@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:18:46+00:00",
+ "generated_at": "2027-01-01T09:19:02+00:00",
  "providers": [
   {
    "provider": "exa",
@@ -7,7 +7,7 @@
    "http": 200,
    "n_prices": 29,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "tavily",
@@ -23,7 +23,7 @@
    "http": 200,
    "n_prices": 15,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "linkup",
@@ -39,7 +39,7 @@
    "http": 200,
    "n_prices": 19,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "serper",
@@ -125,9 +125,9 @@
    "provider": "contextdev",
    "status": "ok",
    "http": 200,
-   "n_prices": 13,
+   "n_prices": 19,
    "error": null,
-   "changed": false
+   "changed": true
   },
   {
    "provider": "tinyfish",
@@ -135,7 +135,7 @@
    "http": 200,
    "n_prices": 26,
    "error": null,
-   "changed": false
+   "changed": true
   }
  ]
 }

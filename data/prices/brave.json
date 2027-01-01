@@ -2,10 +2,10 @@
  "provider": "brave",
  "name": "Brave Search API",
  "url": "https://brave.com/search/api/",
- "fetched_at": "2026-12-31T09:18:46+00:00",
+ "fetched_at": "2027-01-01T09:19:02+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "cc40c9739253443bd9cf1b7cbd258c3c6a9a03dae58536ad389d84b5d84e4f82",
+ "text_sha256": "e89b2a4011c94e097f92e1e3347ad554d3ae659f5f4672db50276a2bb8de8b2a",
  "text_lines": 3135,
  "prices_found": [
   "$0",
@@ -25,10 +25,16 @@
   "$89"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-30T09:18:39+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-31T09:18:46+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -3110 +3110 @@",
+   "-\u00a9 2015 - 2026 Brave Software, Inc. | All rights reserved",
+   "+\u00a9 2015 - 2027 Brave Software, Inc. | All rights reserved"
+  ]
  }
 }

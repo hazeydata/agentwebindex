@@ -2,10 +2,10 @@
  "provider": "parallel",
  "name": "Parallel",
  "url": "https://parallel.ai/pricing",
- "fetched_at": "2026-12-31T09:18:46+00:00",
+ "fetched_at": "2027-01-01T09:19:02+00:00",
  "status": "ok",
  "http_status": 200,
- "text_sha256": "71471b562b175b1f4f5e0173f9f9a5bbe2648fcdeffd9cf8e84b8bb69c3f1536",
+ "text_sha256": "e04910131455fa752bbaecf6a693260d3640cfd5f23cd3da84740a98074aae0b",
  "text_lines": 1370,
  "prices_found": [
   "$1 per 1",
@@ -29,10 +29,28 @@
   "$80"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-30T09:18:39+00:00",
-  "changed": false,
+  "previous_fetched_at": "2026-12-31T09:18:46+00:00",
+  "changed": true,
   "prices_added": [],
   "prices_removed": [],
-  "text_diff": []
+  "text_diff": [
+   "--- ",
+   "+++ ",
+   "@@ -30 +30 @@",
+   "-https://platform.parallel.ai/",
+   "+https://parallel.ai/mcp",
+   "@@ -164 +164 @@",
+   "-https://platform.parallel.ai/",
+   "+https://parallel.ai/mcp",
+   "@@ -541 +541 @@",
+   "-New accounts get a signup credit, and every account gets a recurring free monthly allowance of $5. Free credit is always spent before any paid balance, so you only pay once you\u2019ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.",
+   "+New accounts get a signup credit, and accounts with a card on file get $5 in free credits each month. Free credit is always spent before any paid balance, so you only pay once you\u2019ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.",
+   "@@ -579 +579 @@",
+   "-New accounts get a signup credit, and every account gets a recurring free monthly allowance of $5. Free credit is always spent before any paid balance, so you only pay once you\u2019ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.",
+   "+New accounts get a signup credit, and accounts with a card on file get $5 in free credits each month. Free credit is always spent before any paid balance, so you only pay once you\u2019ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.",
+   "@@ -1129 +1129 @@",
+   "-2026",
+   "+2027"
+  ]
  }
 }

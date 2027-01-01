@@ -2,7 +2,7 @@
  "provider": "scrapingbee",
  "name": "ScrapingBee",
  "url": "https://www.scrapingbee.com/pricing/",
- "fetched_at": "2026-12-31T09:18:46+00:00",
+ "fetched_at": "2027-01-01T09:19:02+00:00",
  "status": "ok",
  "http_status": 200,
  "text_sha256": "80d0666a214b77211c0e5807a7f2fef886327c74a96b10f9bad4e053d782237c",
@@ -20,7 +20,7 @@
   "$999 /mo"
  ],
  "diff": {
-  "previous_fetched_at": "2026-12-30T09:18:39+00:00",
+  "previous_fetched_at": "2026-12-31T09:18:46+00:00",
   "changed": false,
   "prices_added": [],
   "prices_removed": [],
